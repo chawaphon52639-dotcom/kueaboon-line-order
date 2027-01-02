@@ -3,12 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#1B4332">
   <title>สั่งผักออนไลน์ • สวนผักสลัดอินทรีย์เกื้อบุญ</title>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script>
+    (function () {
+      try { localStorage.removeItem('kb_veg_catalog_cache_v1'); } catch (e) {}
+      var u = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec?a=catalog&_t=' + Date.now();
+      if (typeof window.fetch === 'function') {
+        window.__kbEarlyCatalogFetch = window.fetch(u, { method: 'GET', cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer onload="if(window.__kbOnLiffSdkReady)window.__kbOnLiffSdkReady()"></script>
   <style>
     :root {
       --bg-canvas: #F8F9F4;
@@ -763,6 +782,42 @@
       font-size: 14.5px;
     }
 
+    .live-loading-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+      background: #ECFDF5;
+      border: 1.5px solid #6EE7B7;
+      color: #065F46;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .live-spin {
+      display: inline-block;
+      animation: kbSpin 0.85s linear infinite;
+    }
+
+    @keyframes kbSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .live-sync-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803D;
+      margin: -4px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .sold-out-all-box {
       text-align: center;
       padding: 22px 16px;
@@ -924,8 +979,10 @@
         <button type="button" class="refresh-btn" onclick="loadCatalog(true)">🔄 อัปเดตสต๊อก</button>
       </div>
       <div class="section-hint">แตะปุ่ม <strong>+</strong> หรือปุ่มลัดเพื่อเลือกจำนวนกิโลกรัม (พิมพ์ทศนิยม เช่น <code>0.5</code> ครึ่งกิโลได้ครับ)</div>
+      <div id="liveSyncBadge" class="live-sync-meta" style="display:none;">🟢 เช็กสต๊อกสดแบบเรียลไทม์แล้ว</div>
 
       <div id="vegLoadingBox">
+        <div class="live-loading-banner"><span class="live-spin">🔄</span><span>กำลังเช็กจำนวนผักสดที่มีวันนี้ล่าสุด...</span></div>
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
@@ -1018,11 +1075,11 @@
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <div class="bar-totals">
-        <div class="bar-totals-main" id="stickyTotalMain">ยังไม่ได้เลือกผัก</div>
-        <div class="bar-totals-sub" id="stickyTotalSub">เลือกชนิดผักและจำนวนกิโลด้านบน</div>
+        <div class="bar-totals-main" id="stickyTotalMain">⏳ กำลังเช็กสต๊อกผักวันนี้...</div>
+        <div class="bar-totals-sub" id="stickyTotalSub">รอสักครู่ ระบบกำลังดึงยอดคงเหลือล่าสุด</div>
       </div>
-      <button type="button" id="btnSubmitOrder" class="submit-btn" onclick="submitVegOrder()">
-        <span>✅ ยืนยันสั่งผัก</span>
+      <button type="button" id="btnSubmitOrder" class="submit-btn" onclick="submitVegOrder()" disabled>
+        <span>⏳ กำลังโหลด...</span>
       </button>
     </div>
   </div>
@@ -1059,14 +1116,18 @@
   <script>
     var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec';
     var DEFAULT_LIFF_ID = '2013503370-VGOb0aGA'; // LIFF ID จริงของ สั่งผักออนไลน์ สวนเกื้อบุญ (เกื้อบุญ_OFFiCial)
+    var CLIENT_UI_VERSION = 'v43';
     var PROFILE_STORAGE_KEY = 'kb_veg_order_profile_v1';
-    var CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
+    var LEGACY_CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
 
     var appState = {
       todayIso: '',
       tomorrowIso: '',
       shopPhone: '091-9251999',
       catalogLoaded: false,
+      catalogFetching: false,
+      lastCatalogFetchMs: 0,
+      lastCatalogSig: '',
       items: [],
       cart: {},
       overStockInputs: {},
@@ -1192,14 +1253,14 @@
         });
     }
 
-    function fetchCatalogViaJsonp() {
+    function fetchCatalogViaJsonp(forceFresh) {
       return new Promise(function (resolve, reject) {
         var cbName = '__kbCatCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
         var script = document.createElement('script');
         var timer = setTimeout(function () {
           cleanup();
           reject(new Error('หมดเวลาเชื่อมต่อรายการผักวันนี้'));
-        }, 14000);
+        }, 12000);
 
         function cleanup() {
           clearTimeout(timer);
@@ -1215,29 +1276,102 @@
           cleanup();
           reject(new Error('โหลดข้อมูลรายการผักไม่สำเร็จ'));
         };
-        script.src = GAS_EXEC_URL + '?a=catalog&cb=' + encodeURIComponent(cbName) + '&_t=' + Date.now();
+        script.src = GAS_EXEC_URL + '?a=catalog' + (forceFresh ? '&force=1' : '') + '&cb=' + encodeURIComponent(cbName) + '&_t=' + Date.now();
         document.head.appendChild(script);
       });
     }
 
-    function fetchCatalogData() {
-      return fetch(GAS_EXEC_URL + '?a=catalog&_t=' + Date.now(), { method: 'GET', cache: 'no-store' })
+    function fetchCatalogData(forceFresh) {
+      if (!forceFresh && window.__kbEarlyCatalogFetch) {
+        var earlyPromise = window.__kbEarlyCatalogFetch;
+        window.__kbEarlyCatalogFetch = null;
+        return earlyPromise.catch(function () {
+          return fetch(GAS_EXEC_URL + '?a=catalog&_t=' + Date.now(), { method: 'GET', cache: 'no-store' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.json();
+            })
+            .catch(function () {
+              return fetchCatalogViaJsonp(false);
+            });
+        });
+      }
+      var url = GAS_EXEC_URL + '?a=catalog' + (forceFresh ? '&force=1' : '') + '&_t=' + Date.now();
+      return fetch(url, { method: 'GET', cache: 'no-store' })
         .then(function (resp) {
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           return resp.json();
         })
         .catch(function () {
-          return fetchCatalogViaJsonp();
+          return fetchCatalogViaJsonp(forceFresh);
         });
     }
 
-    function applyCatalogPayload(data, isFromCache) {
+    function computeCatalogSignature(items) {
+      var arr = Array.isArray(items) ? items : [];
+      var parts = [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i] || {};
+        parts.push([it.id, it.available !== false ? 1 : 0, it.stockQty === null || it.stockQty === undefined ? 'N' : it.stockQty, it.name, it.unit].join(':'));
+      }
+      return parts.join('|');
+    }
+
+    function maybeBustStaleHtmlVersion(serverUiVer) {
+      var sv = String(serverUiVer || '').trim();
+      if (!sv || sv === CLIENT_UI_VERSION) return false;
+      try {
+        if (!window.location || typeof window.location.replace !== 'function') return false;
+        var guardKey = 'kb_ui_busted_' + sv;
+        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(guardKey)) return false;
+        if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(guardKey, '1');
+        var curHref = String(window.location.href || '');
+        if (!curHref) return false;
+        var base = curHref.split('#')[0];
+        var hash = curHref.indexOf('#') >= 0 ? curHref.slice(curHref.indexOf('#')) : '';
+        var cleanBase = base.replace(/([?&])_uiv=[^&]*(&|$)/g, function (_, p1, p2) {
+          return p2 === '&' ? p1 : '';
+        }).replace(/[?&]$/, '');
+        var sep = cleanBase.indexOf('?') >= 0 ? '&' : '?';
+        window.location.replace(cleanBase + sep + '_uiv=' + encodeURIComponent(sv) + '.' + Date.now() + hash);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateLiveSyncTimestamp() {
+      var el = document.getElementById('liveSyncBadge');
+      if (!el) return;
+      var now = new Date();
+      var hh = ('0' + now.getHours()).slice(-2);
+      var mm = ('0' + now.getMinutes()).slice(-2);
+      var ss = ('0' + now.getSeconds()).slice(-2);
+      el.textContent = '🟢 อัปเดตสต๊อกสดล่าสุดเมื่อ ' + hh + ':' + mm + ':' + ss + ' น.';
+      el.style.display = 'flex';
+    }
+
+    function applyCatalogPayload(data, isSilentAutoPoll) {
       if (!data || !data.ok) return;
+      // ล้างแคชสต๊อกเก่าที่อาจเคยค้างในเครื่องลูกค้าออก 100% เพื่อไม่ให้โชว์สถานะเดิมหลอกตา
+      try { localStorage.removeItem(LEGACY_CATALOG_CACHE_KEY); } catch (e) {}
+
+      if (data.uiVersion && maybeBustStaleHtmlVersion(data.uiVersion)) {
+        return;
+      }
+
+      var wasLoaded = appState.catalogLoaded;
+      var incomingItems = Array.isArray(data.items) ? data.items : [];
+      var nextSig = computeCatalogSignature(incomingItems);
+      var sigChanged = (nextSig !== appState.lastCatalogSig);
+
       appState.catalogLoaded = true;
+      appState.lastCatalogFetchMs = Date.now();
+      appState.lastCatalogSig = nextSig;
       appState.todayIso = data.today || getLocalIsoDate(0);
       appState.tomorrowIso = data.tomorrow || getLocalIsoDate(1);
       appState.shopPhone = data.shopPhone || '091-9251999';
-      appState.items = Array.isArray(data.items) ? data.items : [];
+      appState.items = incomingItems;
 
       var badge = document.getElementById('todayBadge');
       if (badge) {
@@ -1256,46 +1390,52 @@
         tryInitLiff(data.liffId);
       }
 
+      updateLiveSyncTimestamp();
+
+      // หากเป็นการซิงก์เบื้องหลังเงียบๆ และสต๊อกไม่ได้เปลี่ยนแปลง จะไม่วาด DOM ทับขณะลูกค้ากำลังพิมพ์ตัวเลข
+      if (isSilentAutoPoll && wasLoaded && !sigChanged) {
+        return;
+      }
+
       renderVegCards();
       updateBasketUI();
-      if (!isFromCache) {
-        try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
-      }
     }
 
-    function loadCatalog(isManualRefresh) {
-      if (!isManualRefresh) {
-        try {
-          var cached = localStorage.getItem(CATALOG_CACHE_KEY);
-          if (cached) {
-            var parsed = JSON.parse(cached);
-            if (parsed && parsed.ok && Array.isArray(parsed.items) && parsed.items.length > 0) {
-              applyCatalogPayload(parsed, true);
-            }
-          }
-        } catch (e) {}
-      } else {
+    function loadCatalog(isManualRefresh, isSilentAutoPoll) {
+      if (appState.catalogFetching && !isManualRefresh) return;
+      try { localStorage.removeItem(LEGACY_CATALOG_CACHE_KEY); } catch (e) {}
+
+      if (isManualRefresh) {
         showToast('🔄 กำลังดึงรายการผักที่มีวันนี้ล่าสุด...');
+      } else if (!appState.catalogLoaded && !isSilentAutoPoll) {
+        var loadingBoxInit = document.getElementById('vegLoadingBox');
+        var listElInit = document.getElementById('vegListContainer');
+        if (loadingBoxInit) loadingBoxInit.style.display = 'block';
+        if (listElInit) listElInit.style.display = 'none';
       }
 
-      fetchCatalogData()
+      appState.catalogFetching = true;
+      fetchCatalogData(Boolean(isManualRefresh))
         .then(function (data) {
-          applyCatalogPayload(data, false);
+          applyCatalogPayload(data, Boolean(isSilentAutoPoll && !isManualRefresh));
           if (isManualRefresh) {
-            showToast('✅ อัปเดตรายการผักวันนี้เรียบร้อย');
+            showToast('✅ อัปเดตสต๊อกผักวันนี้ล่าสุดเรียบร้อย');
           }
         })
         .catch(function (err) {
           var loadingBox = document.getElementById('vegLoadingBox');
           var listEl = document.getElementById('vegListContainer');
-          if (appState.items.length === 0) {
+          if (!appState.catalogLoaded) {
             if (loadingBox) loadingBox.style.display = 'none';
             if (listEl) {
               listEl.style.display = 'block';
-              listEl.innerHTML = '<div class="empty-box">⚠️ ไม่สามารถโหลดรายการผักได้ในขณะนี้<br><button type="button" class="refresh-btn" style="margin-top:10px;" onclick="loadCatalog(true)">แตะเพื่อลองใหม่อีกครั้ง</button></div>';
+              listEl.innerHTML = '<div class="empty-box">⚠️ ไม่สามารถโหลดรายการผักได้ในขณะนี้<br><button type="button" class="refresh-btn" style="margin-top:10px;" onclick="loadCatalog(true)">🔄 แตะเพื่อลองใหม่อีกครั้ง</button></div>';
             }
           }
           if (isManualRefresh) showToast('⚠️ ' + (err && err.message ? err.message : 'เชื่อมต่อไม่สำเร็จ'));
+        })
+        .finally(function () {
+          appState.catalogFetching = false;
         });
     }
 
@@ -1677,6 +1817,21 @@
       var stickySub = document.getElementById('stickyTotalSub');
       var submitBtn = document.getElementById('btnSubmitOrder');
 
+      if (!appState.catalogLoaded) {
+        if (box) box.style.display = 'none';
+        if (stickyMain) {
+          stickyMain.textContent = '⏳ กำลังเช็กสต๊อกผักวันนี้...';
+          stickyMain.style.color = '';
+        }
+        if (stickySub) stickySub.textContent = 'รอสักครู่ ระบบกำลังดึงยอดคงเหลือล่าสุด';
+        if (submitBtn && !appState.submitting) {
+          submitBtn.disabled = true;
+          submitBtn.classList.remove('is-danger-blocked');
+          submitBtn.innerHTML = '<span>⏳ กำลังโหลด...</span>';
+        }
+        return;
+      }
+
       if (allSoldOut) {
         if (box) box.style.display = 'none';
         if (stickyMain) {
@@ -2055,12 +2210,43 @@
       updateBasketUI();
     }
 
+    window.__kbOnLiffSdkReady = function () {
+      tryInitLiff('');
+    };
+
     document.addEventListener('DOMContentLoaded', function () {
+      try { localStorage.removeItem(LEGACY_CATALOG_CACHE_KEY); } catch (e) {}
       document.getElementById('inpDeliveryDate').value = getLocalIsoDate(0);
       loadSavedCustomerProfile();
       checkSundayWarning();
       tryInitLiff('');
-      loadCatalog(false);
+      loadCatalog(false, false);
+
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('pageshow', function (ev) {
+          if (ev && ev.persisted) {
+            loadCatalog(false, true);
+          }
+        });
+      }
+
+      if (typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible' && !appState.submitting) {
+            if (Date.now() - (appState.lastCatalogFetchMs || 0) >= 2500) {
+              loadCatalog(false, true);
+            }
+          }
+        });
+      }
+
+      if (typeof setInterval === 'function') {
+        setInterval(function () {
+          if (appState.submitting) return;
+          if (typeof document.visibilityState === 'string' && document.visibilityState === 'hidden') return;
+          loadCatalog(false, true);
+        }, 20000);
+      }
     });
   </script>
 </body>
