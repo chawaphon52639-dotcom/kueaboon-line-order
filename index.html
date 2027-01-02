@@ -1103,6 +1103,75 @@
       font-weight: 700;
     }
 
+    .organic-pill.is-gold {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      color: #78350F;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
+    }
+
+    .farm-highlight-callout {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #ECFDF5 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .farm-highlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+    }
+
+    .farm-highlight-quote {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.52;
+      color: #14532D;
+    }
+
+    .farm-highlight-quote .hl-key {
+      background: #FDE68A;
+      color: #92400E;
+      padding: 1px 6px;
+      border-radius: 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .farm-highlight-sub {
+      margin-top: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #166534;
+      line-height: 1.48;
+    }
+
+    .farm-inline-mark {
+      display: block;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      color: #78350F;
+      border-left: 4px solid #D97706;
+      border-radius: 9px;
+      padding: 7px 11px;
+      margin: 6px 0;
+      font-weight: 800;
+    }
+
     .rich-preserve-box {
       background: #F8FAF9;
       border: 1.5px solid rgba(27, 67, 50, 0.12);
@@ -1293,6 +1362,7 @@
           <span class="organic-pill">🌿 ปลอดสารเคมี 100%</span>
           <span class="organic-pill">🌅 ตัดสดจากแปลงทุกเช้า</span>
           <span class="organic-pill">🥗 ใบกรอบ สะอาด ปลอดภัย</span>
+          <span class="organic-pill is-gold">✨ ไม่ใส่ปุ๋ยมูลสัตว์ • ธาตุอาหารอินทรีย์จากพืช</span>
         </div>
       </div>
 
@@ -1300,8 +1370,16 @@
         <div class="section-head" style="margin-bottom:10px;">
           <h2 class="section-title">🌱 รายละเอียดของฟาร์มเกื้อบุญ</h2>
         </div>
+        <div class="farm-highlight-callout" id="farmHighlightCallout">
+          <div class="farm-highlight-badge">✨ จุดเด่นพิเศษ • มาตรฐานความสะอาดสวนเกื้อบุญ</div>
+          <div class="farm-highlight-quote">
+            “ทางฟาร์มเราปลูกโดย<span class="hl-key">ไม่ใส่ปุ๋ยมูลสัตว์</span> แต่เราใช้<span class="hl-key">ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>”
+          </div>
+          <div class="farm-highlight-sub">🌿 สะอาด บริสุทธิ์ 100% ไร้กลิ่นและไร้ความเสี่ยงการปนเปื้อนจากมูลสัตว์ มั่นใจทานผักสลัดสดได้อย่างปลอดภัยทุกมื้อ</div>
+        </div>
         <div id="farmInfoTextBox" class="rich-preserve-box">🌱 ฟาร์มผักสลัดอินทรีย์เกื้อบุญ (บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด)
 เราปลูกผักสลัดอินทรีย์ปลอดสารเคมี 100% ดูแลอย่างพิถีพิถัน ตัดสดใหม่จากแปลงทุกเช้า ใบกรอบ สะอาด ปลอดภัยต่อสุขภาพ พร้อมเครื่องดื่มน้ำเคลปั่นสดเพื่อสุขภาพ
+<span class="farm-inline-mark">✨ จุดเด่นพิเศษ: ทางฟาร์มเราปลูกโดยไม่ใส่ปุ๋ยมูลสัตว์ แต่เราใช้ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>
 
 📍 ที่ตั้งฟาร์ม/บริษัท: 111 ถนนเลี่ยงเมืองสงเปลือย ต.กาฬสินธุ์ อ.เมือง จ.กาฬสินธุ์ 46000
 ⏰ รอบจัดส่ง: ช่วงเช้า 10.00 - 12.00 น. | ช่วงบ่าย 12.00 - 15.30 น. (หยุดทุกวันอาทิตย์)</div>
@@ -1563,7 +1641,7 @@
   <script>
     var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec';
     var DEFAULT_LIFF_ID = '2013503370-VGOb0aGA'; // LIFF ID จริงของ สั่งผักออนไลน์ สวนเกื้อบุญ (เกื้อบุญ_OFFiCial)
-    var CLIENT_UI_VERSION = 'v45';
+    var CLIENT_UI_VERSION = 'v46';
     var PROFILE_STORAGE_KEY = 'kb_veg_order_profile_v1';
     var LEGACY_CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
 
@@ -2021,6 +2099,21 @@
       listEl.innerHTML = html;
     }
 
+    function formatFarmInfoWithHighlight(rawText) {
+      var lines = String(rawText || '').split(/\r?\n/);
+      var out = [];
+      for (var i = 0; i < lines.length; i++) {
+        var ln = lines[i];
+        var safeLn = escHtml(ln);
+        if (ln.indexOf('ไม่ใส่ปุ๋ยมูลสัตว์') >= 0 || ln.indexOf('ธาตุอาหารอินทรีย์จากพืช') >= 0) {
+          out.push('<span class="farm-inline-mark">' + safeLn + '</span>');
+        } else {
+          out.push(safeLn);
+        }
+      }
+      return out.join('\n');
+    }
+
     function renderFarmAndContactViews() {
       var phone = appState.shopPhone || '091-9251999';
       var telClean = phone.replace(/[^\d+]/g, '') || '0919251999';
@@ -2028,7 +2121,7 @@
 
       if (appState.farmInfoText) {
         var fBox = document.getElementById('farmInfoTextBox');
-        if (fBox) fBox.textContent = appState.farmInfoText;
+        if (fBox) fBox.innerHTML = formatFarmInfoWithHighlight(appState.farmInfoText);
       }
       if (appState.dailyStoryText) {
         var sBox = document.getElementById('farmStoryTextBox');
