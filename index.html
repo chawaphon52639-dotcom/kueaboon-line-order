@@ -1110,6 +1110,22 @@
       box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
     }
 
+    .organic-pill.is-no-manure {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1.5px solid #F87171;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.12);
+    }
+
+    .organic-pill.is-yes-plant {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+      color: #14532D;
+      border: 1.5px solid #16A34A;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.14);
+    }
+
     .farm-highlight-callout {
       background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #ECFDF5 100%);
       border: 2px solid #F59E0B;
@@ -1149,6 +1165,26 @@
       color: #92400E;
       padding: 1px 6px;
       border-radius: 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .farm-highlight-quote .hl-no {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      padding: 1px 7px;
+      border-radius: 7px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .farm-highlight-quote .hl-yes {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 1px solid #4ADE80;
+      padding: 1px 7px;
+      border-radius: 7px;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
@@ -1362,7 +1398,10 @@
           <span class="organic-pill">🌿 ปลอดสารเคมี 100%</span>
           <span class="organic-pill">🌅 ตัดสดจากแปลงทุกเช้า</span>
           <span class="organic-pill">🥗 ใบกรอบ สะอาด ปลอดภัย</span>
-          <span class="organic-pill is-gold">✨ ไม่ใส่ปุ๋ยมูลสัตว์ • ธาตุอาหารอินทรีย์จากพืช</span>
+        </div>
+        <div class="organic-pill-row" style="margin-top:7px;">
+          <span class="organic-pill is-no-manure">❌ ไม่ใช้ปุ๋ยมูลสัตว์</span>
+          <span class="organic-pill is-yes-plant">✅ ใช้ธาตุอาหารอินทรีย์จากพืช</span>
         </div>
       </div>
 
@@ -1373,13 +1412,13 @@
         <div class="farm-highlight-callout" id="farmHighlightCallout">
           <div class="farm-highlight-badge">✨ จุดเด่นพิเศษ • มาตรฐานความสะอาดสวนเกื้อบุญ</div>
           <div class="farm-highlight-quote">
-            “ทางฟาร์มเราปลูกโดย<span class="hl-key">ไม่ใส่ปุ๋ยมูลสัตว์</span> แต่เราใช้<span class="hl-key">ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>”
+            “ทางฟาร์มเราปลูกโดย <span class="hl-no">❌ ไม่ใช้ปุ๋ยมูลสัตว์</span> แต่เรา <span class="hl-yes">✅ ใช้ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>”
           </div>
           <div class="farm-highlight-sub">🌿 สะอาด บริสุทธิ์ 100% ไร้กลิ่นและไร้ความเสี่ยงการปนเปื้อนจากมูลสัตว์ มั่นใจทานผักสลัดสดได้อย่างปลอดภัยทุกมื้อ</div>
         </div>
         <div id="farmInfoTextBox" class="rich-preserve-box">🌱 ฟาร์มผักสลัดอินทรีย์เกื้อบุญ (บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด)
 เราปลูกผักสลัดอินทรีย์ปลอดสารเคมี 100% ดูแลอย่างพิถีพิถัน ตัดสดใหม่จากแปลงทุกเช้า ใบกรอบ สะอาด ปลอดภัยต่อสุขภาพ พร้อมเครื่องดื่มน้ำเคลปั่นสดเพื่อสุขภาพ
-<span class="farm-inline-mark">✨ จุดเด่นพิเศษ: ทางฟาร์มเราปลูกโดยไม่ใส่ปุ๋ยมูลสัตว์ แต่เราใช้ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>
+<span class="farm-inline-mark">✨ จุดเด่นพิเศษ: ทางฟาร์มเราปลูกโดย ❌ ไม่ใช้ปุ๋ยมูลสัตว์ แต่เรา ✅ ใช้ธาตุอาหารอินทรีย์จากพืชที่เราเลี้ยงเอง</span>
 
 📍 ที่ตั้งฟาร์ม/บริษัท: 111 ถนนเลี่ยงเมืองสงเปลือย ต.กาฬสินธุ์ อ.เมือง จ.กาฬสินธุ์ 46000
 ⏰ รอบจัดส่ง: ช่วงเช้า 10.00 - 12.00 น. | ช่วงบ่าย 12.00 - 15.30 น. (หยุดทุกวันอาทิตย์)</div>
@@ -1641,7 +1680,7 @@
   <script>
     var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec';
     var DEFAULT_LIFF_ID = '2013503370-VGOb0aGA'; // LIFF ID จริงของ สั่งผักออนไลน์ สวนเกื้อบุญ (เกื้อบุญ_OFFiCial)
-    var CLIENT_UI_VERSION = 'v46';
+    var CLIENT_UI_VERSION = 'v47';
     var PROFILE_STORAGE_KEY = 'kb_veg_order_profile_v1';
     var LEGACY_CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
 
@@ -2105,7 +2144,7 @@
       for (var i = 0; i < lines.length; i++) {
         var ln = lines[i];
         var safeLn = escHtml(ln);
-        if (ln.indexOf('ไม่ใส่ปุ๋ยมูลสัตว์') >= 0 || ln.indexOf('ธาตุอาหารอินทรีย์จากพืช') >= 0) {
+        if (ln.indexOf('ปุ๋ยมูลสัตว์') >= 0 || ln.indexOf('ธาตุอาหารอินทรีย์จากพืช') >= 0) {
           out.push('<span class="farm-inline-mark">' + safeLn + '</span>');
         } else {
           out.push(safeLn);
