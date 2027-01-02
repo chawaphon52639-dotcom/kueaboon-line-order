@@ -1016,8 +1016,24 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="inpLocation">สถานที่ส่ง / จุดรับผัก <span class="req">*</span></label>
-        <textarea id="inpLocation" class="textarea" rows="2" placeholder="ระบุชื่อร้าน ที่อยู่ หรือจุดสังเกตสำหรับจัดส่ง..." oninput="updateLivePreview()"></textarea>
+        <label class="form-label" for="inpCustomerAddress">🏠 ที่อยู่ลูกค้า / ที่อยู่ออกบิล <span style="font-weight:500;color:var(--text-muted);font-size:13px;">(ไม่บังคับ — สำหรับระบุในบิลบริษัท)</span></label>
+        <textarea id="inpCustomerAddress" class="textarea" rows="2" placeholder="เช่น บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" oninput="onCustomerAddressInput()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inpCustomerTaxId">🧾 เลขประจำตัวผู้เสียภาษีลูกค้า <span style="font-weight:500;color:var(--text-muted);font-size:13px;">(ไม่บังคับ — 13 หลัก)</span></label>
+        <input type="text" id="inpCustomerTaxId" class="input" inputmode="numeric" maxlength="20" placeholder="กรอกเฉพาะกรณีต้องการระบุเลขผู้เสียภาษีในบิล" oninput="updateLivePreview()">
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <label class="form-label" for="inpLocation" style="margin-bottom:0;">📍 สถานที่ส่ง / จุดรับผัก <span class="req">*</span></label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1B4332;background:#E8F5EE;border:1px solid #86EFAC;padding:4px 10px;border-radius:999px;cursor:pointer;">
+            <input type="checkbox" id="chkSameAsAddress" style="width:16px;height:16px;accent-color:#1B4332;margin:0;" onchange="onSameAsAddressToggle()">
+            <span>จัดส่งที่เดียวกับที่อยู่ลูกค้า</span>
+          </label>
+        </div>
+        <textarea id="inpLocation" class="textarea" rows="2" placeholder="ระบุชื่อร้าน จุดนัดรับ หรือสถานที่จัดส่งผัก..." oninput="onLocationManualInput()"></textarea>
       </div>
 
       <div class="form-group">
@@ -1055,7 +1071,7 @@
 
       <label class="remember-row">
         <input type="checkbox" id="chkRememberProfile" checked>
-        <span>จำชื่อ เบอร์โทร และสถานที่ส่งไว้ใช้สั่งครั้งถัดไปอัตโนมัติ</span>
+        <span>จำชื่อ เบอร์โทร ที่อยู่ลูกค้า และสถานที่ส่งไว้ใช้สั่งครั้งถัดไปอัตโนมัติ</span>
       </label>
     </section>
 
@@ -1116,7 +1132,7 @@
   <script>
     var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec';
     var DEFAULT_LIFF_ID = '2013503370-VGOb0aGA'; // LIFF ID จริงของ สั่งผักออนไลน์ สวนเกื้อบุญ (เกื้อบุญ_OFFiCial)
-    var CLIENT_UI_VERSION = 'v43';
+    var CLIENT_UI_VERSION = 'v44';
     var PROFILE_STORAGE_KEY = 'kb_veg_order_profile_v1';
     var LEGACY_CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
 
@@ -1188,6 +1204,45 @@
       return d.getDay() === 0;
     }
 
+    function onCustomerAddressInput() {
+      var addrEl = document.getElementById('inpCustomerAddress');
+      var locEl = document.getElementById('inpLocation');
+      var sameChk = document.getElementById('chkSameAsAddress');
+      if (sameChk && sameChk.checked && addrEl && locEl) {
+        locEl.value = addrEl.value;
+      }
+      updateLivePreview();
+    }
+
+    function onSameAsAddressToggle() {
+      var addrEl = document.getElementById('inpCustomerAddress');
+      var locEl = document.getElementById('inpLocation');
+      var sameChk = document.getElementById('chkSameAsAddress');
+      if (sameChk && sameChk.checked) {
+        var addrTxt = addrEl ? addrEl.value.trim() : '';
+        if (!addrTxt) {
+          sameChk.checked = false;
+          showToast('🏠 กรุณากรอกที่อยู่ลูกค้าด้านบนก่อนติ๊กปุ่มนี้ครับ');
+          if (addrEl) addrEl.focus();
+          return;
+        }
+        if (locEl) locEl.value = addrEl.value;
+      }
+      updateLivePreview();
+    }
+
+    function onLocationManualInput() {
+      var addrEl = document.getElementById('inpCustomerAddress');
+      var locEl = document.getElementById('inpLocation');
+      var sameChk = document.getElementById('chkSameAsAddress');
+      if (sameChk && sameChk.checked && addrEl && locEl) {
+        if (locEl.value.trim() !== addrEl.value.trim()) {
+          sameChk.checked = false;
+        }
+      }
+      updateLivePreview();
+    }
+
     function loadSavedCustomerProfile() {
       try {
         var raw = localStorage.getItem(PROFILE_STORAGE_KEY);
@@ -1196,7 +1251,16 @@
         if (!p || typeof p !== 'object') return;
         if (p.customerName) document.getElementById('inpCustomerName').value = p.customerName;
         if (p.phone) document.getElementById('inpPhone').value = p.phone;
+        if (p.customerAddress && document.getElementById('inpCustomerAddress')) {
+          document.getElementById('inpCustomerAddress').value = p.customerAddress;
+        }
+        if (p.customerTaxId && document.getElementById('inpCustomerTaxId')) {
+          document.getElementById('inpCustomerTaxId').value = p.customerTaxId;
+        }
         if (p.location) document.getElementById('inpLocation').value = p.location;
+        if (p.sameAsAddress && document.getElementById('chkSameAsAddress')) {
+          document.getElementById('chkSameAsAddress').checked = Boolean(p.customerAddress && p.location === p.customerAddress);
+        }
         if (p.slot === 'afternoon' || p.slot === 'morning') {
           selectDeliverySlot(p.slot);
         }
@@ -1210,10 +1274,16 @@
           localStorage.removeItem(PROFILE_STORAGE_KEY);
           return;
         }
+        var addrEl = document.getElementById('inpCustomerAddress');
+        var taxEl = document.getElementById('inpCustomerTaxId');
+        var sameEl = document.getElementById('chkSameAsAddress');
         localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
           customerName: document.getElementById('inpCustomerName').value.trim(),
           phone: document.getElementById('inpPhone').value.trim(),
+          customerAddress: addrEl ? addrEl.value.trim() : '',
+          customerTaxId: taxEl ? taxEl.value.trim() : '',
           location: document.getElementById('inpLocation').value.trim(),
+          sameAsAddress: Boolean(sameEl && sameEl.checked),
           slot: appState.slot
         }));
       } catch (e) {}
@@ -1973,6 +2043,10 @@
       var sum = getSelectedCartSummary();
       var cust = document.getElementById('inpCustomerName').value.trim();
       var phone = document.getElementById('inpPhone').value.trim();
+      var addrEl = document.getElementById('inpCustomerAddress');
+      var taxEl = document.getElementById('inpCustomerTaxId');
+      var custAddr = addrEl ? addrEl.value.trim().replace(/\r?\n+/g, ' ') : '';
+      var custTax = taxEl ? taxEl.value.trim().replace(/[^\d-]/g, '') : '';
       var loc = document.getElementById('inpLocation').value.trim().replace(/\r?\n+/g, ' ');
       var dateIso = document.getElementById('inpDeliveryDate').value || appState.todayIso || getLocalIsoDate(0);
       var dateDisp = formatThaiBuddhistDate(dateIso);
@@ -1992,6 +2066,12 @@
       }
       lines.push('2. ชื่อร้านค้า/ผู้สั่ง : ' + (cust || '-'));
       lines.push('3. เบอร์โทรติดต่อ : ' + (phone || '-'));
+      if (custAddr) {
+        lines.push('• ที่อยู่ลูกค้า : ' + custAddr);
+      }
+      if (custTax) {
+        lines.push('• เลขผู้เสียภาษี : ' + custTax);
+      }
       lines.push('4. สถานที่จัดส่ง : ' + (loc || '-'));
       lines.push('5. วันที่รับผัก : ' + (dateDisp || '-'));
       lines.push('6. รอบรับผัก : ' + slotTxt);
@@ -2058,6 +2138,10 @@
 
       var cust = document.getElementById('inpCustomerName').value.trim();
       var phone = document.getElementById('inpPhone').value.trim();
+      var addrInpEl = document.getElementById('inpCustomerAddress');
+      var taxInpEl = document.getElementById('inpCustomerTaxId');
+      var custAddressVal = addrInpEl ? addrInpEl.value.trim().replace(/\r?\n+/g, ' ') : '';
+      var custTaxVal = taxInpEl ? taxInpEl.value.trim().replace(/[^\d-]/g, '') : '';
       var loc = document.getElementById('inpLocation').value.trim();
       var dateIso = document.getElementById('inpDeliveryDate').value || appState.todayIso || getLocalIsoDate(0);
 
@@ -2096,6 +2180,8 @@
         customerName: cust,
         ordererName: cust,
         phone: phone,
+        customerAddress: custAddressVal,
+        customerTaxId: custTaxVal,
         location: loc.replace(/\r?\n+/g, ' '),
         deliveryDate: dateIso,
         deliveryTime: getDeliveryTimeLabel(),
