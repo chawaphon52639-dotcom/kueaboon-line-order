@@ -935,7 +935,7 @@
       cursor: pointer;
     }
 
-    .stock-modal-btn-close {
+      .stock-modal-btn-close {
       width: 100%;
       min-height: 44px;
       border-radius: 13px;
@@ -948,6 +948,235 @@
       cursor: pointer;
     }
 
+    /* Multi-View Popup Navigation & Rich Info Cards (v45) */
+    .popup-nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #FFFFFF;
+      padding: 7px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.06);
+      margin: -10px 0 14px;
+      position: relative;
+      z-index: 15;
+    }
+
+    .popup-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+      transition: background 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+
+    .popup-tab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .popup-tab-btn .tab-ico {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .popup-tab-btn.active {
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(27, 67, 50, 0.22);
+    }
+
+    .popup-view-panel {
+      display: none;
+    }
+
+    body[data-view="order"] #viewOrderPanel,
+    body[data-view="today"] #viewTodayPanel,
+    body[data-view="farm"] #viewFarmPanel,
+    body[data-view="contact"] #viewContactPanel {
+      display: block;
+    }
+
+    body:not([data-view="order"]) #bottomBarOrder {
+      display: none;
+    }
+
+    #bottomBarInfo {
+      display: none;
+    }
+
+    body:not([data-view="order"]) #bottomBarInfo {
+      display: block;
+    }
+
+    .today-showcase-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(27, 67, 50, 0.13);
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .today-showcase-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--item-accent, #2D6A4F);
+    }
+
+    .today-pick-btn {
+      margin-top: 7px;
+      border: 1.5px solid #2D6A4F;
+      background: #E8F5EE;
+      color: #1B4332;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .today-pick-btn:active {
+      transform: scale(0.96);
+    }
+
+    .info-hero-card {
+      background: linear-gradient(150deg, #FFFFFF 0%, #F1F8F4 100%);
+      border: 1.5px solid #A7F3D0;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .info-logo-img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 2px solid #86EFAC;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.12);
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .organic-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .organic-pill {
+      background: #DCFCE7;
+      color: #14532D;
+      border: 1px solid #86EFAC;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .rich-preserve-box {
+      background: #F8FAF9;
+      border: 1.5px solid rgba(27, 67, 50, 0.12);
+      border-radius: 15px;
+      padding: 15px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: #0F172A;
+      white-space: pre-line;
+    }
+
+    .contact-action-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      border: 0;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    }
+
+    .contact-action-btn.is-call {
+      background: linear-gradient(135deg, #B91C1C 0%, #DC2626 100%);
+      color: #FFFFFF;
+    }
+
+    .contact-action-btn.is-fb {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+      color: #FFFFFF;
+    }
+
+    .contact-action-btn.is-chat {
+      background: #ECFDF5;
+      color: #1B4332;
+      border: 1.5px solid #6EE7B7;
+      box-shadow: none;
+    }
+
+    .info-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-kv-item {
+      background: #F8FAF9;
+      border: 1px solid rgba(27, 67, 50, 0.11);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .info-kv-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #15803D;
+      margin-bottom: 3px;
+    }
+
+    .info-kv-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -956,13 +1185,43 @@
     }
   </style>
 </head>
-<body>
+<body data-view="order">
+  <script>
+    (function () {
+      function parseViewFromQuery(qs) {
+        if (!qs) return '';
+        try {
+          var sp = new URLSearchParams(qs.charAt(0) === '?' ? qs.slice(1) : qs);
+          var direct = (sp.get('view') || '').trim().toLowerCase();
+          if (direct === 'today' || direct === 'farm' || direct === 'contact' || direct === 'order') return direct;
+          var ls = sp.get('liff.state') || '';
+          if (ls) {
+            var qIdx = ls.indexOf('?');
+            var subQs = qIdx >= 0 ? ls.slice(qIdx + 1) : ls.replace(/^\//, '');
+            var sp2 = new URLSearchParams(subQs);
+            var fromState = (sp2.get('view') || '').trim().toLowerCase();
+            if (fromState === 'today' || fromState === 'farm' || fromState === 'contact' || fromState === 'order') return fromState;
+          }
+        } catch (e) {}
+        return '';
+      }
+      var v = parseViewFromQuery(window.location ? window.location.search : '');
+      if (!v && window.location && window.location.hash) {
+        var h = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+        if (h === 'today' || h === 'farm' || h === 'contact' || h === 'order') v = h;
+      }
+      if (v) {
+        document.body.setAttribute('data-view', v);
+        window.__kbInitialPopupView = v;
+      }
+    })();
+  </script>
   <div class="app-shell">
     <header class="hero-header">
       <div class="hero-top">
-        <div class="brand-badge" aria-hidden="true">🥬</div>
+        <div class="brand-badge" id="heroBrandBadge" aria-hidden="true">🥬</div>
         <div>
-          <h1 class="hero-title">สั่งผักออนไลน์ • สวนเกื้อบุญ</h1>
+          <h1 class="hero-title" id="heroMainTitle">สั่งผักออนไลน์ • สวนเกื้อบุญ</h1>
           <div class="hero-sub">บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด • ผักสลัดอินทรีย์ปลอดสาร 100%</div>
         </div>
       </div>
@@ -972,6 +1231,164 @@
       </div>
     </header>
 
+    <nav class="popup-nav-tabs" id="popupNavTabs" aria-label="เมนูข้อมูลสวนและสั่งผัก">
+      <button type="button" class="popup-tab-btn" id="tabBtn_today" onclick="switchPopupView('today')">
+        <span class="tab-ico">🥬</span><span>ผักวันนี้</span>
+      </button>
+      <button type="button" class="popup-tab-btn active" id="tabBtn_order" onclick="switchPopupView('order')">
+        <span class="tab-ico">🛒</span><span>สั่งผัก</span>
+      </button>
+      <button type="button" class="popup-tab-btn" id="tabBtn_farm" onclick="switchPopupView('farm')">
+        <span class="tab-ico">🌱</span><span>ฟาร์มเรา</span>
+      </button>
+      <button type="button" class="popup-tab-btn" id="tabBtn_contact" onclick="switchPopupView('contact')">
+        <span class="tab-ico">📞</span><span>ติดต่อสวน</span>
+      </button>
+    </nav>
+
+    <!-- POPUP VIEW: ผักที่มีวันนี้ (TODAY'S AVAILABLE VEGETABLES) -->
+    <div id="viewTodayPanel" class="popup-view-panel">
+      <section class="section-card">
+        <div class="section-head">
+          <h2 class="section-title" id="todayViewHeading">🥬 รายละเอียดผักที่มีวันนี้</h2>
+          <button type="button" class="refresh-btn" onclick="loadCatalog(true)">🔄 อัปเดตยอด</button>
+        </div>
+        <div id="todayLiveSyncBadge" class="live-sync-meta" style="display:none;">🟢 อัปเดตสต๊อกสดแบบเรียลไทม์แล้ว</div>
+        <div class="section-hint" id="todayAvailCountHint">รายการผักสลัดอินทรีย์ตัดสดใหม่จากแปลง &amp; น้ำเคลปั่นสดพร้อมจัดส่งวันนี้</div>
+
+        <div id="todayViewLoadingBox">
+          <div class="live-loading-banner"><span class="live-spin">🔄</span><span>กำลังเช็กจำนวนผักสดที่มีวันนี้ล่าสุด...</span></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div id="todayShowcaseList" class="veg-list" style="display:none;"></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">⏰ รอบจัดส่ง &amp; ข้อมูลสวนเกื้อบุญ</h2>
+        </div>
+        <div class="info-kv-list">
+          <div class="info-kv-item">
+            <div class="info-kv-label">รอบจัดส่งผักสด (จันทร์ - เสาร์)</div>
+            <div class="info-kv-val">🌅 ช่วงเช้า : 10.00 - 12.00 น.<br>🌤️ ช่วงบ่าย : 12.00 - 15.30 น.<br><span style="color:#B45309;font-size:13.5px;">(หยุดทุกวันอาทิตย์)</span></div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">สวนผักสลัดอินทรีย์เกื้อบุญ (บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด)</div>
+            <div class="info-kv-val" id="todayContactFooterLine">📞 โทรสอบถาม : 091-9251999 (น้าราม)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- POPUP VIEW: ฟาร์มเกื้อบุญ (FARM PROFILE & STORY) -->
+    <div id="viewFarmPanel" class="popup-view-panel">
+      <div class="info-hero-card">
+        <img src="kueaboon_logo.jpg" alt="โลโก้ กาฬสินธุ์เกื้อบุญ เกษตรอินทรีย์" class="info-logo-img" onerror="this.style.display='none'">
+        <div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:#1B4332;line-height:1.35;">ฟาร์มผักสลัดอินทรีย์เกื้อบุญ</div>
+        <div style="font-size:14px;font-weight:700;color:#2D6A4F;margin-top:3px;">บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด</div>
+        <div class="organic-pill-row">
+          <span class="organic-pill">🌿 ปลอดสารเคมี 100%</span>
+          <span class="organic-pill">🌅 ตัดสดจากแปลงทุกเช้า</span>
+          <span class="organic-pill">🥗 ใบกรอบ สะอาด ปลอดภัย</span>
+        </div>
+      </div>
+
+      <section class="section-card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">🌱 รายละเอียดของฟาร์มเกื้อบุญ</h2>
+        </div>
+        <div id="farmInfoTextBox" class="rich-preserve-box">🌱 ฟาร์มผักสลัดอินทรีย์เกื้อบุญ (บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด)
+เราปลูกผักสลัดอินทรีย์ปลอดสารเคมี 100% ดูแลอย่างพิถีพิถัน ตัดสดใหม่จากแปลงทุกเช้า ใบกรอบ สะอาด ปลอดภัยต่อสุขภาพ พร้อมเครื่องดื่มน้ำเคลปั่นสดเพื่อสุขภาพ
+
+📍 ที่ตั้งฟาร์ม/บริษัท: 111 ถนนเลี่ยงเมืองสงเปลือย ต.กาฬสินธุ์ อ.เมือง จ.กาฬสินธุ์ 46000
+⏰ รอบจัดส่ง: ช่วงเช้า 10.00 - 12.00 น. | ช่วงบ่าย 12.00 - 15.30 น. (หยุดทุกวันอาทิตย์)</div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">🌿 ข่าวสาร &amp; เรื่องเล่าจากแปลงผัก</h2>
+        </div>
+        <div id="farmStoryTextBox" class="rich-preserve-box">เช้านี้ผักสลัดอินทรีย์ตัดสดใหม่จากแปลง ใบกรอบสวย สะอาด ปลอดสาร 100% พร้อมจัดส่งทั้งรอบเช้า (10.00 - 12.00 น.) และรอบบ่าย (12.00 - 15.30 น.) ครับ 🥬✨</div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title">📞 ช่องทางติดต่อ &amp; ติดตามฟาร์ม</h2>
+        </div>
+        <div class="info-kv-list" style="margin-bottom:12px;">
+          <div class="info-kv-item">
+            <div class="info-kv-label">📍 ที่ตั้งฟาร์ม / บริษัท</div>
+            <div class="info-kv-val">111 ถนนเลี่ยงเมืองสงเปลือย ต.กาฬสินธุ์ อ.เมือง จ.กาฬสินธุ์ 46000</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">⏰ รอบจัดส่งผักสด</div>
+            <div class="info-kv-val">ช่วงเช้า 10.00 - 12.00 น. | ช่วงบ่าย 12.00 - 15.30 น. (หยุดทุกวันอาทิตย์)</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">ติดต่อสวนโดยตรง</div>
+            <div class="info-kv-val" id="farmPhoneText">☎️ 091-9251999 (น้าราม)</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">เพจ Facebook ทางการ</div>
+            <div class="info-kv-val" id="farmFbUrlText">https://www.facebook.com/share/1ABYEyB9VH/</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <a id="farmFbBtn" href="https://www.facebook.com/share/1ABYEyB9VH/" target="_blank" rel="noopener" class="contact-action-btn is-fb">📘 เปิดชมเพจ Facebook สวนเกื้อบุญ</a>
+          <a id="farmCallBtn" href="tel:0919251999" class="contact-action-btn is-call">📞 โทรติดต่อสวน 091-9251999 (น้าราม)</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- POPUP VIEW: ติดต่อสวน (CONTACT FARM & DIGITAL CARD) -->
+    <div id="viewContactPanel" class="popup-view-panel">
+      <div class="info-hero-card">
+        <img src="kueaboon_logo.jpg" alt="โลโก้ กาฬสินธุ์เกื้อบุญ เกษตรอินทรีย์" class="info-logo-img" onerror="this.style.display='none'">
+        <div style="font-family:'Prompt',sans-serif;font-size:20px;font-weight:800;color:#1B4332;line-height:1.35;">ติดต่อสวนผักสลัดอินทรีย์เกื้อบุญ</div>
+        <div style="font-size:14.5px;font-weight:800;color:#2D6A4F;margin-top:3px;">บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด</div>
+        <div style="font-size:12.5px;font-weight:700;color:#475569;margin-top:2px;">เลขประจำตัวผู้เสียภาษี : 0465567000444</div>
+      </div>
+
+      <section class="section-card">
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+          <a id="contactCallBtn" href="tel:0919251999" class="contact-action-btn is-call">📞 แตะโทรหาน้ารามทันที (091-9251999)</a>
+          <a id="contactFbBtn" href="https://www.facebook.com/share/1ABYEyB9VH/" target="_blank" rel="noopener" class="contact-action-btn is-fb">📘 เปิดเพจ Facebook สวนเกื้อบุญ</a>
+          <button type="button" class="contact-action-btn is-chat" onclick="closePopupToChat()">💬 พิมพ์ข้อความสอบถามในแชท LINE นี้</button>
+        </div>
+
+        <div class="info-kv-list">
+          <div class="info-kv-item">
+            <div class="info-kv-label">☎️ เบอร์โทรศัพท์ติดต่อสวน</div>
+            <div class="info-kv-val" id="contactPhoneVal">091-9251999 (น้าราม)</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">🏢 ชื่อบริษัท &amp; ที่ตั้งฟาร์ม</div>
+            <div class="info-kv-val">บริษัท กาฬสินธุ์ เกื้อบุญ จำกัด<br>📍 111 ถนนเลี่ยงเมืองสงเปลือย ต.กาฬสินธุ์ อ.เมือง จ.กาฬสินธุ์ 46000</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">⏰ เวลาทำการและรอบจัดส่ง</div>
+            <div class="info-kv-val">• ช่วงเช้า : 10.00 - 12.00 น.<br>• ช่วงบ่าย : 12.00 - 15.30 น.<br><span style="color:#B45309;font-size:13.5px;">(หยุดทุกวันอาทิตย์)</span></div>
+          </div>
+          <div class="info-kv-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div class="info-kv-label" style="margin-bottom:0;">🏦 บัญชีโอนชำระเงิน (หลังรับใบแจ้งหนี้)</div>
+              <button type="button" class="refresh-btn" style="padding:3px 9px;font-size:12px;" onclick="copyBankAccountNo()">📋 คัดลอกเลขบัญชี</button>
+            </div>
+            <div class="info-kv-val" style="margin-top:4px;">ธนาคารกสิกรไทย (บัญชีกระแสรายวัน)<br>เลขที่บัญชี : <span style="color:#15803D;">188-8-508-178</span><br>ชื่อบัญชี : บริษัท กาฬสินธุ์เกื้อบุญ จำกัด</div>
+          </div>
+          <div class="info-kv-item">
+            <div class="info-kv-label">📘 ลิงก์เพจ Facebook</div>
+            <div class="info-kv-val" id="contactFbUrlVal">https://www.facebook.com/share/1ABYEyB9VH/</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- POPUP VIEW: สั่งผักออนไลน์ (SHOPPING CART ORDER FORM) -->
+    <div id="viewOrderPanel" class="popup-view-panel">
     <!-- STEP 1: SELECT VEGETABLES -->
     <section class="section-card" aria-labelledby="secVegTitle">
       <div class="section-head">
@@ -1085,10 +1502,11 @@
         📌 เมื่อกดยืนยัน รายการจะส่งเข้าห้องแชทอัตโนมัติ และเมื่อแอดมินรับออเดอร์แล้ว ระบบจะส่งใบส่งสินค้า/ใบแจ้งหนี้ หรือใบเสร็จรับเงิน (PDF) แจ้งราคาต่อหน่วยและยอดรวมกลับทาง LINE นี้ครับ
       </div>
     </section>
+    </div>
   </div>
 
-  <!-- STICKY SUBMIT BAR -->
-  <div class="bottom-bar">
+  <!-- STICKY SUBMIT BAR (ORDER VIEW) -->
+  <div class="bottom-bar" id="bottomBarOrder">
     <div class="bottom-bar-inner">
       <div class="bar-totals">
         <div class="bar-totals-main" id="stickyTotalMain">⏳ กำลังเช็กสต๊อกผักวันนี้...</div>
@@ -1096,6 +1514,19 @@
       </div>
       <button type="button" id="btnSubmitOrder" class="submit-btn" onclick="submitVegOrder()" disabled>
         <span>⏳ กำลังโหลด...</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY ACTION BAR (TODAY / FARM / CONTACT POPUP VIEWS) -->
+  <div class="bottom-bar" id="bottomBarInfo">
+    <div class="bottom-bar-inner">
+      <div class="bar-totals">
+        <div class="bar-totals-main" id="infoBarMain">🥬 ผักสดอินทรีย์สวนเกื้อบุญ</div>
+        <div class="bar-totals-sub" id="infoBarSub">แตะปุ่มขวาเพื่อเลือกผักใส่ตะกร้าสั่งออนไลน์</div>
+      </div>
+      <button type="button" id="btnGoToOrderView" class="submit-btn" onclick="switchPopupView('order')">
+        <span>🛒 สั่งผักออนไลน์</span>
       </button>
     </div>
   </div>
@@ -1132,14 +1563,19 @@
   <script>
     var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbyxc-NDEHHXNVZQM_2d3fRjAoyJGft0XcOl2qc60e2U__gq3s5a8FDRoMGIS-QXT20nXg/exec';
     var DEFAULT_LIFF_ID = '2013503370-VGOb0aGA'; // LIFF ID จริงของ สั่งผักออนไลน์ สวนเกื้อบุญ (เกื้อบุญ_OFFiCial)
-    var CLIENT_UI_VERSION = 'v44';
+    var CLIENT_UI_VERSION = 'v45';
     var PROFILE_STORAGE_KEY = 'kb_veg_order_profile_v1';
     var LEGACY_CATALOG_CACHE_KEY = 'kb_veg_catalog_cache_v1';
 
     var appState = {
+      activeView: (typeof window !== 'undefined' && window.__kbInitialPopupView) ? window.__kbInitialPopupView : 'order',
       todayIso: '',
+      todayDisplay: '',
       tomorrowIso: '',
       shopPhone: '091-9251999',
+      shopFacebookUrl: 'https://www.facebook.com/share/1ABYEyB9VH/',
+      farmInfoText: '',
+      dailyStoryText: '',
       catalogLoaded: false,
       catalogFetching: false,
       lastCatalogFetchMs: 0,
@@ -1300,6 +1736,10 @@
         .then(function () {
           appState.liffInitialized = true;
           appState.liffInClient = Boolean(window.liff.isInClient && window.liff.isInClient());
+          var postInitView = detectViewFromCurrentLocation();
+          if (postInitView && postInitView !== appState.activeView) {
+            switchPopupView(postInitView, true);
+          }
           if (window.liff.isLoggedIn && window.liff.isLoggedIn()) {
             return window.liff.getProfile()
               .then(function (prof) {
@@ -1410,15 +1850,235 @@
       }
     }
 
+    function detectViewFromCurrentLocation() {
+      try {
+        var qs = (window.location && window.location.search) ? window.location.search : '';
+        if (qs) {
+          var sp = new URLSearchParams(qs.charAt(0) === '?' ? qs.slice(1) : qs);
+          var direct = String(sp.get('view') || '').trim().toLowerCase();
+          if (direct === 'today' || direct === 'farm' || direct === 'contact' || direct === 'order') return direct;
+          var ls = sp.get('liff.state') || '';
+          if (ls) {
+            var qIdx = ls.indexOf('?');
+            var subQs = qIdx >= 0 ? ls.slice(qIdx + 1) : ls.replace(/^\//, '');
+            var sp2 = new URLSearchParams(subQs);
+            var fromState = String(sp2.get('view') || '').trim().toLowerCase();
+            if (fromState === 'today' || fromState === 'farm' || fromState === 'contact' || fromState === 'order') return fromState;
+          }
+        }
+        if (window.location && window.location.hash) {
+          var h = String(window.location.hash).replace(/^#/, '').trim().toLowerCase();
+          if (h === 'today' || h === 'farm' || h === 'contact' || h === 'order') return h;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function switchPopupView(viewName, skipScroll) {
+      var v = (viewName === 'today' || viewName === 'farm' || viewName === 'contact') ? viewName : 'order';
+      appState.activeView = v;
+      if (document.body && document.body.setAttribute) {
+        document.body.setAttribute('data-view', v);
+      }
+      var tabs = ['today', 'order', 'farm', 'contact'];
+      for (var i = 0; i < tabs.length; i++) {
+        var btn = document.getElementById('tabBtn_' + tabs[i]);
+        if (btn) btn.classList.toggle('active', tabs[i] === v);
+      }
+
+      var heroIcon = document.getElementById('heroBrandBadge');
+      var heroTitle = document.getElementById('heroMainTitle');
+      var infoMain = document.getElementById('infoBarMain');
+      var infoSub = document.getElementById('infoBarSub');
+
+      var availCount = appState.items.filter(function (it) { return it.available !== false; }).length;
+      if (v === 'today') {
+        if (heroIcon) heroIcon.textContent = '🥬';
+        if (heroTitle) heroTitle.textContent = 'ผักที่มีวันนี้ • สวนเกื้อบุญ';
+        if (infoMain) infoMain.textContent = appState.catalogLoaded
+          ? (availCount > 0 ? ('🥬 วันนี้มีพร้อมส่ง ' + availCount + ' รายการ') : '⛔ ผักรอบวันนี้หมดแล้ว')
+          : '⏳ กำลังเช็กผักที่มีวันนี้...';
+        if (infoSub) infoSub.textContent = 'แตะปุ่มขวาเพื่อเลือกผักใส่ตะกร้าสั่งออนไลน์ทันที';
+      } else if (v === 'farm') {
+        if (heroIcon) heroIcon.textContent = '🌱';
+        if (heroTitle) heroTitle.textContent = 'ฟาร์มเกื้อบุญ • ผักสลัดอินทรีย์';
+        if (infoMain) infoMain.textContent = '🌱 ผักสลัดอินทรีย์ปลอดสาร 100%';
+        if (infoSub) infoSub.textContent = 'บจก. กาฬสินธุ์ เกื้อบุญ • ตัดสดจากแปลงทุกเช้า';
+      } else if (v === 'contact') {
+        if (heroIcon) heroIcon.textContent = '📞';
+        if (heroTitle) heroTitle.textContent = 'ติดต่อสวน • เกื้อบุญ';
+        if (infoMain) infoMain.textContent = '☎️ โทร ' + (appState.shopPhone || '091-9251999');
+        if (infoSub) infoSub.textContent = 'น้าราม • จัดส่งเช้า 10.00 | บ่าย 12.00 (หยุดอาทิตย์)';
+      } else {
+        if (heroIcon) heroIcon.textContent = '🛒';
+        if (heroTitle) heroTitle.textContent = 'สั่งผักออนไลน์ • สวนเกื้อบุญ';
+      }
+
+      if (!skipScroll && typeof window.scrollTo === 'function') {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+      }
+    }
+
+    function pickVegFromTodayAndGoOrder(itemId) {
+      var it = findItemById(itemId);
+      if (!it || it.available === false) return;
+      var cur = round2(appState.cart[itemId] || 0);
+      if (cur <= 0) {
+        var hasSt = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+        var maxSt = hasSt ? round2(Number(it.stockQty)) : 999;
+        var addAmt = maxSt < 1 ? maxSt : 1;
+        if (addAmt > 0) {
+          appState.cart[itemId] = addAmt;
+          renderVegCards();
+          updateBasketUI();
+        }
+      }
+      switchPopupView('order');
+      showToast('🧺 เลือก "' + it.name + '" ใส่ตะกร้าแล้ว ปรับจำนวนกิโลได้เลยครับ');
+    }
+
+    function closePopupToChat() {
+      if (appState.liffInClient && window.liff && typeof window.liff.closeWindow === 'function') {
+        try {
+          window.liff.closeWindow();
+          return;
+        } catch (e) {}
+      }
+      showToast('💬 กลับไปที่หน้าแชท LINE เกื้อบุญ_OFFiCial เพื่อพิมพ์ข้อความได้เลยครับ');
+    }
+
+    function copyBankAccountNo() {
+      var acc = '188-8-508-178';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(acc)
+          .then(function () { showToast('📋 คัดลอกเลขบัญชี 188-8-508-178 เรียบร้อยแล้วครับ'); })
+          .catch(function () { fallbackCopyText(acc); });
+      } else {
+        fallbackCopyText(acc);
+      }
+    }
+
+    function renderTodayShowcaseView() {
+      var loadBox = document.getElementById('todayViewLoadingBox');
+      var listEl = document.getElementById('todayShowcaseList');
+      var headingEl = document.getElementById('todayViewHeading');
+      var hintEl = document.getElementById('todayAvailCountHint');
+      if (loadBox) loadBox.style.display = 'none';
+      if (!listEl) return;
+      listEl.style.display = 'flex';
+
+      var dispDate = appState.todayDisplay || formatThaiBuddhistDate(appState.todayIso);
+      if (headingEl && dispDate) {
+        headingEl.textContent = '🥬 ผักที่มีวันนี้ (' + dispDate + ')';
+      }
+
+      var availableItems = appState.items.filter(function (it) { return it.available !== false; });
+      if (availableItems.length === 0) {
+        if (hintEl) hintEl.textContent = 'อัปเดตสถานะผักสดประจำวันนี้ล่าสุดจากหน้าสวน';
+        listEl.innerHTML =
+          '<div class="sold-out-all-box">' +
+            '<div class="sold-out-all-title">⛔ ขณะนี้ผักรอบวันนี้จำหน่ายหมดแล้วครับ 🙏</div>' +
+            '<p class="sold-out-all-sub">สอบถามหรือจองรอบตัดผักถัดไปในแชท LINE<br>หรือโทร ' + escHtml(appState.shopPhone) + ' ได้เลยครับ</p>' +
+          '</div>';
+        return;
+      }
+
+      if (hintEl) {
+        hintEl.innerHTML = 'วันนี้มีพร้อมจัดส่ง <strong style="color:#15803D;">' + availableItems.length + ' รายการ</strong> • แตะเลือกใส่ตะกร้าได้เลยครับ';
+      }
+
+      var html = '';
+      for (var i = 0; i < availableItems.length; i++) {
+        var it = availableItems[i];
+        var hasStockNum = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+        var stockNum = hasStockNum ? round2(Number(it.stockQty)) : null;
+        var unit = it.unit || 'กก.';
+        var badgeHtml = '';
+        if (stockNum !== null) {
+          var isLow = stockNum <= 5;
+          badgeHtml = '<span class="stock-badge-prominent' + (isLow ? ' is-low' : '') + '">' +
+            (isLow ? '🔥 เหลือ ' : '📦 มีวันนี้ ') +
+            '<span class="stock-qty-num">' + stockNum + '</span> ' + escHtml(unit) +
+          '</span>';
+        } else {
+          badgeHtml = '<span class="stock-badge-prominent">✅ มีพร้อมส่ง (' + escHtml(unit) + ')</span>';
+        }
+
+        html += '<div class="today-showcase-card" style="--item-accent:' + escHtml(it.color || '#2D6A4F') + ';">' +
+          '<div class="veg-info" style="padding-left:6px;">' +
+            '<span class="veg-dot" style="background:' + escHtml(it.color || '#2D6A4F') + ';"></span>' +
+            '<div style="min-width:0;">' +
+              '<div class="veg-name">' + escHtml(it.name) + '</div>' +
+              '<div class="veg-note-sub">' + escHtml(it.note || it.category || 'ผักสลัดอินทรีย์สดจากแปลง') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:flex-end;">' +
+            badgeHtml +
+            '<button type="button" class="today-pick-btn" onclick="pickVegFromTodayAndGoOrder(\'' + escHtml(it.id) + '\')">+ เลือกสั่งรายการนี้</button>' +
+          '</div>' +
+        '</div>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderFarmAndContactViews() {
+      var phone = appState.shopPhone || '091-9251999';
+      var telClean = phone.replace(/[^\d+]/g, '') || '0919251999';
+      var fb = appState.shopFacebookUrl || 'https://www.facebook.com/share/1ABYEyB9VH/';
+
+      if (appState.farmInfoText) {
+        var fBox = document.getElementById('farmInfoTextBox');
+        if (fBox) fBox.textContent = appState.farmInfoText;
+      }
+      if (appState.dailyStoryText) {
+        var sBox = document.getElementById('farmStoryTextBox');
+        if (sBox) sBox.textContent = appState.dailyStoryText;
+      }
+
+      var todayFoot = document.getElementById('todayContactFooterLine');
+      if (todayFoot) todayFoot.textContent = '📞 โทรสอบถาม : ' + phone + ' (น้าราม)';
+
+      var fPhone = document.getElementById('farmPhoneText');
+      if (fPhone) fPhone.textContent = '☎️ ' + phone + ' (น้าราม)';
+      var fFbTxt = document.getElementById('farmFbUrlText');
+      if (fFbTxt) fFbTxt.textContent = fb;
+      var fFbBtn = document.getElementById('farmFbBtn');
+      if (fFbBtn) fFbBtn.href = fb;
+      var fCallBtn = document.getElementById('farmCallBtn');
+      if (fCallBtn) {
+        fCallBtn.href = 'tel:' + telClean;
+        fCallBtn.textContent = '📞 โทรติดต่อสวน ' + phone + ' (น้าราม)';
+      }
+
+      var cPhoneVal = document.getElementById('contactPhoneVal');
+      if (cPhoneVal) cPhoneVal.textContent = phone + ' (น้าราม)';
+      var cCallBtn = document.getElementById('contactCallBtn');
+      if (cCallBtn) {
+        cCallBtn.href = 'tel:' + telClean;
+        cCallBtn.textContent = '📞 แตะโทรหาน้ารามทันที (' + phone + ')';
+      }
+      var cFbVal = document.getElementById('contactFbUrlVal');
+      if (cFbVal) cFbVal.textContent = fb;
+      var cFbBtn = document.getElementById('contactFbBtn');
+      if (cFbBtn) cFbBtn.href = fb;
+    }
+
     function updateLiveSyncTimestamp() {
-      var el = document.getElementById('liveSyncBadge');
-      if (!el) return;
       var now = new Date();
       var hh = ('0' + now.getHours()).slice(-2);
       var mm = ('0' + now.getMinutes()).slice(-2);
       var ss = ('0' + now.getSeconds()).slice(-2);
-      el.textContent = '🟢 อัปเดตสต๊อกสดล่าสุดเมื่อ ' + hh + ':' + mm + ':' + ss + ' น.';
-      el.style.display = 'flex';
+      var txt = '🟢 อัปเดตสต๊อกสดล่าสุดเมื่อ ' + hh + ':' + mm + ':' + ss + ' น.';
+      var el = document.getElementById('liveSyncBadge');
+      if (el) {
+        el.textContent = txt;
+        el.style.display = 'flex';
+      }
+      var el2 = document.getElementById('todayLiveSyncBadge');
+      if (el2) {
+        el2.textContent = txt;
+        el2.style.display = 'flex';
+      }
     }
 
     function applyCatalogPayload(data, isSilentAutoPoll) {
@@ -1439,9 +2099,15 @@
       appState.lastCatalogFetchMs = Date.now();
       appState.lastCatalogSig = nextSig;
       appState.todayIso = data.today || getLocalIsoDate(0);
+      appState.todayDisplay = data.todayDisplay || formatThaiBuddhistDate(appState.todayIso);
       appState.tomorrowIso = data.tomorrow || getLocalIsoDate(1);
       appState.shopPhone = data.shopPhone || '091-9251999';
+      if (data.shopFacebookUrl) appState.shopFacebookUrl = data.shopFacebookUrl;
+      if (data.farmInfoText) appState.farmInfoText = data.farmInfoText;
+      if (data.dailyStoryText) appState.dailyStoryText = data.dailyStoryText;
       appState.items = incomingItems;
+
+      renderFarmAndContactViews();
 
       var badge = document.getElementById('todayBadge');
       if (badge) {
@@ -1467,8 +2133,10 @@
         return;
       }
 
+      renderTodayShowcaseView();
       renderVegCards();
       updateBasketUI();
+      switchPopupView(appState.activeView, true);
     }
 
     function loadCatalog(isManualRefresh, isSilentAutoPoll) {
@@ -1755,8 +2423,10 @@
       } else {
         appState.cart[id] = q;
       }
+      renderTodayShowcaseView();
       renderVegCards();
       updateBasketUI();
+      switchPopupView(appState.activeView, true);
     }
 
     function adjustQty(id, delta) {
@@ -2292,8 +2962,10 @@
       appState.cart = {};
       appState.overStockInputs = {};
       document.getElementById('successOverlay').style.display = 'none';
+      renderTodayShowcaseView();
       renderVegCards();
       updateBasketUI();
+      switchPopupView(appState.activeView, true);
     }
 
     window.__kbOnLiffSdkReady = function () {
@@ -2302,6 +2974,8 @@
 
     document.addEventListener('DOMContentLoaded', function () {
       try { localStorage.removeItem(LEGACY_CATALOG_CACHE_KEY); } catch (e) {}
+      var initView = detectViewFromCurrentLocation() || appState.activeView || 'order';
+      switchPopupView(initView, true);
       document.getElementById('inpDeliveryDate').value = getLocalIsoDate(0);
       loadSavedCustomerProfile();
       checkSundayWarning();
