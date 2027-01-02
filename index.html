@@ -207,8 +207,8 @@
 
     .veg-card {
       border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 13px;
+      border-radius: 16px;
+      padding: 13px 14px;
       background: #FFFFFF;
       transition: border-color 180ms ease, background 180ms ease, transform 140ms ease;
     }
@@ -219,7 +219,22 @@
       box-shadow: 0 4px 14px rgba(45, 106, 79, 0.09);
     }
 
-    .veg-top {
+    .veg-card.is-over-stock {
+      border: 2px solid #DC2626;
+      background: #FEF2F2;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.14);
+    }
+
+    .veg-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .veg-ctrl-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -229,7 +244,7 @@
     .veg-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
@@ -239,38 +254,85 @@
       height: 15px;
       border-radius: 50%;
       flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12);
     }
 
     .veg-name {
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-main);
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
-    .veg-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 3px;
+    .veg-note-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
     }
 
-    .stock-pill {
+    .stock-badge-prominent {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--mint-bg);
-      color: var(--deep-green);
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #DCFCE7;
+      border: 1.5px solid #16A34A;
+      color: #14532D;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.10);
     }
 
-    .stock-pill.is-low {
-      background: var(--amber-bg);
-      color: var(--amber-text);
+    .stock-badge-prominent .stock-qty-num {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #15803D;
+      letter-spacing: -0.01em;
+    }
+
+    .stock-badge-prominent.is-low {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12);
+    }
+
+    .stock-badge-prominent.is-low .stock-qty-num {
+      color: #DC2626;
+    }
+
+    .picked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .picked-pill.is-over {
+      background: #FEE2E2;
+      border: 1px solid #EF4444;
+      color: #B91C1C;
+    }
+
+    .picked-hint {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .qty-input.is-over-stock {
+      border-color: #DC2626 !important;
+      color: #DC2626 !important;
+      background: #FFF5F5 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18) !important;
     }
 
     .qty-stepper {
@@ -701,6 +763,136 @@
       font-size: 14.5px;
     }
 
+    .sold-out-all-box {
+      text-align: center;
+      padding: 22px 16px;
+      background: #FEF2F2;
+      border: 2px solid #EF4444;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.10);
+    }
+
+    .sold-out-all-title {
+      color: #DC2626;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 18.5px;
+      font-weight: 800;
+      line-height: 1.42;
+      margin: 0 0 8px;
+    }
+
+    .sold-out-all-sub {
+      color: #B91C1C;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .submit-btn.is-danger-blocked {
+      background: linear-gradient(135deg, #B91C1C 0%, #DC2626 100%);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Stock Limit Warning Popup Modal */
+    .stock-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .stock-modal-overlay.open {
+      display: flex;
+    }
+
+    .stock-modal-card {
+      background: #FFFFFF;
+      border: 2.5px solid #EF4444;
+      border-radius: 22px;
+      padding: 22px 18px 18px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+      animation: popScaleIn 170ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popScaleIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .stock-modal-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #FEE2E2;
+      border: 2px solid #FCA5A5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .stock-modal-title {
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 18.5px;
+      font-weight: 800;
+      color: #DC2626;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .stock-modal-detail {
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 15px;
+      color: #1E293B;
+      line-height: 1.55;
+      margin-bottom: 15px;
+    }
+
+    .stock-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stock-modal-btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 13px;
+      border: 0;
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
+      color: #FFFFFF;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stock-modal-btn-close {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -837,6 +1029,19 @@
 
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- STOCK LIMIT WARNING POPUP MODAL -->
+  <div id="stockLimitModal" class="stock-modal-overlay" role="alertdialog" aria-modal="true" aria-labelledby="stockLimitModalTitle">
+    <div class="stock-modal-card">
+      <div class="stock-modal-icon" aria-hidden="true">⚠️</div>
+      <h3 id="stockLimitModalTitle" class="stock-modal-title">ไม่สามารถสั่งเกินจำนวนที่มีได้ครับ</h3>
+      <div id="stockLimitModalDetail" class="stock-modal-detail"></div>
+      <div class="stock-modal-actions">
+        <button type="button" id="btnCapToMaxStock" class="stock-modal-btn-primary" onclick="applyModalMaxStockCap()">✅ ปรับเป็นจำนวนสูงสุดที่มี</button>
+        <button type="button" id="btnCloseStockModal" class="stock-modal-btn-close" onclick="closeStockLimitModal()">รับทราบ / แก้ไขจำนวนเอง</button>
+      </div>
+    </div>
+  </div>
+
   <!-- SUCCESS SCREEN -->
   <div id="successOverlay" class="success-overlay">
     <div class="success-card">
@@ -861,8 +1066,11 @@
       todayIso: '',
       tomorrowIso: '',
       shopPhone: '091-9251999',
+      catalogLoaded: false,
       items: [],
       cart: {},
+      overStockInputs: {},
+      modalPendingCap: null,
       slot: 'morning',
       liffInitialized: false,
       liffInClient: false,
@@ -1025,6 +1233,7 @@
 
     function applyCatalogPayload(data, isFromCache) {
       if (!data || !data.ok) return;
+      appState.catalogLoaded = true;
       appState.todayIso = data.today || getLocalIsoDate(0);
       appState.tomorrowIso = data.tomorrow || getLocalIsoDate(1);
       appState.shopPhone = data.shopPhone || '091-9251999';
@@ -1094,6 +1303,115 @@
       return String(unit || 'กก.').indexOf('กก') >= 0 || String(unit || '').indexOf('กิโล') >= 0;
     }
 
+    function openStockLimitModal(item, requestedQty, maxAllowed, optCustomMessage) {
+      var modal = document.getElementById('stockLimitModal');
+      var titleEl = document.getElementById('stockLimitModalTitle');
+      var detailEl = document.getElementById('stockLimitModalDetail');
+      var capBtn = document.getElementById('btnCapToMaxStock');
+      var closeBtn = document.getElementById('btnCloseStockModal');
+      if (!modal || !detailEl) return;
+
+      var unit = (item && item.unit) ? item.unit : 'กก.';
+      var name = (item && item.name) ? item.name : 'รายการผัก';
+      var maxVal = round2(Math.max(0, Number(maxAllowed) || 0));
+      var reqVal = round2(Math.max(0, Number(requestedQty) || 0));
+
+      if (optCustomMessage) {
+        if (titleEl) titleEl.textContent = '⚠️ ไม่สามารถสั่งรายการนี้ได้ครับ';
+        detailEl.innerHTML = '<div style="font-weight:800;color:#B91C1C;">' + escHtml(optCustomMessage) + '</div>';
+      } else if (maxVal <= 0) {
+        if (titleEl) titleEl.textContent = '⛔ รายการนี้จำหน่ายหมดแล้วครับ';
+        detailEl.innerHTML =
+          'รายการ <strong style="color:#0F172A;font-size:16.5px;">"' + escHtml(name) + '"</strong><br>' +
+          '<span style="color:#DC2626;font-weight:800;">รอบวันนี้จำหน่ายหมดแล้วครับ</span><br>' +
+          '<span style="font-size:13.5px;color:#475569;">กรุณาเลือกรายการผักชนิดอื่นที่มีพร้อมส่งครับ</span>';
+      } else {
+        if (titleEl) titleEl.textContent = '⚠️ สั่งเกินจำนวนผักที่มีไม่ได้ครับ';
+        detailEl.innerHTML =
+          'รายการ <strong style="color:#0F172A;font-size:16.5px;">"' + escHtml(name) + '"</strong><br>' +
+          'วันนี้มีพร้อมส่งสูงสุด <strong style="color:#15803D;font-size:18px;">' + maxVal + ' ' + escHtml(unit) + '</strong><br>' +
+          '<span style="color:#DC2626;font-weight:800;">(คุณเลือก ' + reqVal + ' ' + escHtml(unit) + ' — เกินจำนวนที่มีครับ)</span>';
+      }
+
+      if (item && item.id && maxVal > 0) {
+        appState.modalPendingCap = { id: item.id, maxQty: maxVal };
+        if (capBtn) {
+          capBtn.style.display = 'block';
+          capBtn.textContent = '✅ ปรับเป็น ' + maxVal + ' ' + unit + ' (จำนวนสูงสุดที่มี)';
+        }
+        if (closeBtn) {
+          closeBtn.textContent = appState.overStockInputs[item.id] ? '✏️ แก้ไขตัวเลขเอง' : 'รับทราบ';
+        }
+      } else {
+        appState.modalPendingCap = item && item.id ? { id: item.id, maxQty: 0 } : null;
+        if (capBtn) capBtn.style.display = 'none';
+        if (closeBtn) closeBtn.textContent = 'รับทราบ';
+      }
+
+      modal.classList.add('open');
+    }
+
+    function applyModalMaxStockCap() {
+      var pending = appState.modalPendingCap;
+      appState.modalPendingCap = null;
+      var modal = document.getElementById('stockLimitModal');
+      if (modal) modal.classList.remove('open');
+      if (pending && pending.id) {
+        delete appState.overStockInputs[pending.id];
+        if (pending.maxQty > 0) {
+          appState.cart[pending.id] = pending.maxQty;
+        } else {
+          delete appState.cart[pending.id];
+        }
+        renderVegCards();
+        updateBasketUI();
+      }
+    }
+
+    function closeStockLimitModal() {
+      var pending = appState.modalPendingCap;
+      appState.modalPendingCap = null;
+      var modal = document.getElementById('stockLimitModal');
+      if (modal) modal.classList.remove('open');
+      if (pending && pending.id && appState.overStockInputs[pending.id]) {
+        var inp = document.getElementById('qtyInp_' + pending.id);
+        if (inp) {
+          try { inp.focus(); inp.select(); } catch (e) {}
+        }
+      }
+    }
+
+    function getFirstOverStockIssue() {
+      var overIds = Object.keys(appState.overStockInputs || {});
+      for (var i = 0; i < overIds.length; i++) {
+        var oid = overIds[i];
+        var item = findItemById(oid);
+        var entered = round2(appState.overStockInputs[oid] || 0);
+        if (item && entered > 0) {
+          var hasSt = (item.stockQty !== null && item.stockQty !== undefined && !isNaN(Number(item.stockQty)));
+          var maxSt = hasSt ? round2(Number(item.stockQty)) : 999;
+          if (item.available === false || entered > maxSt) {
+            return { item: item, requestedQty: entered, maxAllowed: item.available === false ? 0 : maxSt };
+          }
+        }
+        delete appState.overStockInputs[oid];
+      }
+      for (var j = 0; j < appState.items.length; j++) {
+        var it = appState.items[j];
+        var q = round2(appState.cart[it.id] || 0);
+        if (q <= 0) continue;
+        if (it.available === false) {
+          return { item: it, requestedQty: q, maxAllowed: 0 };
+        }
+        var hasStock = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+        var maxAllowed = hasStock ? round2(Number(it.stockQty)) : 999;
+        if (q > maxAllowed) {
+          return { item: it, requestedQty: q, maxAllowed: maxAllowed };
+        }
+      }
+      return null;
+    }
+
     function renderVegCards() {
       var loadingBox = document.getElementById('vegLoadingBox');
       var listEl = document.getElementById('vegListContainer');
@@ -1103,13 +1421,20 @@
 
       var availableItems = appState.items.filter(function (it) { return it.available !== false; });
       if (availableItems.length === 0) {
-        listEl.innerHTML = '<div class="empty-box">🥬 ขณะนี้ผักรอบวันนี้จำหน่ายหมดแล้วครับ<br><span style="font-size:13px;color:#64748B;">สอบถามรอบตัดผักถัดไปในแชท LINE หรือโทร ' + escHtml(appState.shopPhone) + ' ได้เลยครับ</span></div>';
+        appState.cart = {};
+        appState.overStockInputs = {};
+        listEl.innerHTML =
+          '<div class="sold-out-all-box">' +
+            '<div class="sold-out-all-title">⛔ ขณะนี้ผักรอบวันนี้จำหน่ายหมดแล้วครับ</div>' +
+            '<p class="sold-out-all-sub">สอบถามหรือจองรอบตัดผักถัดไปในแชท LINE<br>หรือโทร ' + escHtml(appState.shopPhone) + ' ได้เลยครับ</p>' +
+          '</div>';
         return;
       }
 
       var html = '';
       for (var i = 0; i < availableItems.length; i++) {
         var it = availableItems[i];
+        var overVal = appState.overStockInputs[it.id] ? round2(appState.overStockInputs[it.id]) : 0;
         var qty = round2(appState.cart[it.id] || 0);
         var hasStockNum = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
         var stockNum = hasStockNum ? round2(Number(it.stockQty)) : null;
@@ -1117,16 +1442,32 @@
         var kgMode = isKgUnit(unit);
         var stepVal = kgMode ? 1 : 1;
 
-        // Clamp cart if stock decreased
         if (stockNum !== null && qty > stockNum) {
-          qty = stockNum;
-          appState.cart[it.id] = qty;
+          appState.overStockInputs[it.id] = qty;
+          overVal = qty;
+        }
+        var isOver = Boolean(overVal > 0 && stockNum !== null && overVal > stockNum);
+        var displayInpVal = isOver ? overVal : (qty > 0 ? qty : '');
+
+        var stockBadgeHtml = '';
+        if (stockNum !== null) {
+          var isLow = stockNum <= 5;
+          stockBadgeHtml = '<span class="stock-badge-prominent' + (isLow ? ' is-low' : '') + '">' +
+            (isLow ? '🔥 เหลือ ' : '📦 มีวันนี้ ') +
+            '<span class="stock-qty-num">' + stockNum + '</span> ' + escHtml(unit) +
+          '</span>';
+        } else {
+          stockBadgeHtml = '<span class="stock-badge-prominent">✅ มีพร้อมส่ง (' + escHtml(unit) + ')</span>';
         }
 
-        var stockText = stockNum !== null
-          ? ('มีวันนี้ ' + stockNum + ' ' + unit)
-          : ('พร้อมส่ง (' + unit + ')');
-        var lowClass = (stockNum !== null && stockNum <= 5) ? ' is-low' : '';
+        var statusLeftHtml = '';
+        if (isOver) {
+          statusLeftHtml = '<span class="picked-pill is-over">⛔ เกินจำนวนที่มี! (มีสูงสุด ' + stockNum + ' ' + escHtml(unit) + ')</span>';
+        } else if (qty > 0) {
+          statusLeftHtml = '<span class="picked-pill">🧺 เลือกแล้ว ' + qty + (stockNum !== null ? (' / ' + stockNum) : '') + ' ' + escHtml(unit) + '</span>';
+        } else {
+          statusLeftHtml = '<span class="picked-hint">แตะ + หรือพิมพ์จำนวน</span>';
+        }
 
         var quickChipsHtml = kgMode
           ? (
@@ -1141,28 +1482,30 @@
               '<button type="button" class="quick-chip" onclick="adjustQty(\'' + escHtml(it.id) + '\', 5)">+5 ' + escHtml(unit) + '</button>'
             );
 
-        if (qty > 0) {
+        if (qty > 0 || isOver) {
           quickChipsHtml += '<button type="button" class="quick-chip clear-chip" onclick="setItemQty(\'' + escHtml(it.id) + '\', 0)">ลบออก</button>';
         }
 
-        html += '<div class="veg-card' + (qty > 0 ? ' is-selected' : '') + '" id="vegCard_' + escHtml(it.id) + '">' +
-          '<div class="veg-top">' +
+        var cardCls = 'veg-card' + (isOver ? ' is-over-stock' : (qty > 0 ? ' is-selected' : ''));
+        html += '<div class="' + cardCls + '" id="vegCard_' + escHtml(it.id) + '">' +
+          '<div class="veg-head-row">' +
             '<div class="veg-info">' +
               '<span class="veg-dot" style="background:' + escHtml(it.color || '#2D6A4F') + ';"></span>' +
               '<div style="min-width:0;">' +
                 '<div class="veg-name">' + escHtml(it.name) + '</div>' +
-                '<div class="veg-meta">' +
-                  '<span class="stock-pill' + lowClass + '">' + escHtml(stockText) + '</span>' +
-                  (it.note ? '<span style="font-size:12px;color:#64748B;">' + escHtml(it.note) + '</span>' : '') +
-                '</div>' +
+                (it.note ? '<div class="veg-note-sub">' + escHtml(it.note) + '</div>' : '') +
               '</div>' +
             '</div>' +
+            stockBadgeHtml +
+          '</div>' +
+          '<div class="veg-ctrl-row">' +
+            '<div id="vegStatus_' + escHtml(it.id) + '" style="min-width:0;flex:1;">' + statusLeftHtml + '</div>' +
             '<div class="qty-stepper">' +
               '<button type="button" class="step-btn minus" aria-label="ลดจำนวน ' + escHtml(it.name) + '" onclick="adjustQty(\'' + escHtml(it.id) + '\', -' + stepVal + ')">−</button>' +
               '<div class="qty-input-wrap">' +
                 '<input type="number" inputmode="decimal" min="0" step="' + (kgMode ? '0.5' : '1') + '" ' +
-                  'class="qty-input" id="qtyInp_' + escHtml(it.id) + '" ' +
-                  'value="' + (qty > 0 ? qty : '') + '" placeholder="0" ' +
+                  'class="qty-input' + (isOver ? ' is-over-stock' : '') + '" id="qtyInp_' + escHtml(it.id) + '" ' +
+                  'value="' + displayInpVal + '" placeholder="0" ' +
                   'aria-label="จำนวน ' + escHtml(it.name) + '" ' +
                   'oninput="onManualQtyInput(\'' + escHtml(it.id) + '\', this.value)">' +
                 '<span class="qty-unit">' + escHtml(unit) + '</span>' +
@@ -1184,34 +1527,46 @@
       return null;
     }
 
-    function clampItemQty(item, targetQty) {
-      var q = round2(Math.max(0, Number(targetQty) || 0));
-      if (!item) return 0;
-      var hasStock = (item.stockQty !== null && item.stockQty !== undefined && !isNaN(Number(item.stockQty)));
-      var maxAllowed = hasStock ? round2(Number(item.stockQty)) : 999;
-      if (q > maxAllowed) {
-        showToast('🥬 ' + item.name + ' วันนี้มีสูงสุด ' + maxAllowed + ' ' + (item.unit || 'กก.') + ' ครับ');
-        q = maxAllowed;
-      }
-      return q;
-    }
-
     function setItemQty(id, val) {
       var it = findItemById(id);
       if (!it || it.available === false) return;
-      var clamped = clampItemQty(it, val);
-      if (clamped <= 0) {
+      var q = round2(Math.max(0, Number(val) || 0));
+      var hasStock = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+      var maxAllowed = hasStock ? round2(Number(it.stockQty)) : 999;
+
+      if (q > maxAllowed) {
+        openStockLimitModal(it, q, maxAllowed);
+        return;
+      }
+
+      delete appState.overStockInputs[id];
+      if (q <= 0) {
         delete appState.cart[id];
       } else {
-        appState.cart[id] = clamped;
+        appState.cart[id] = q;
       }
       renderVegCards();
       updateBasketUI();
     }
 
     function adjustQty(id, delta) {
-      var cur = round2(appState.cart[id] || 0);
-      var next = round2(cur + Number(delta || 0));
+      var it = findItemById(id);
+      if (!it || it.available === false) return;
+      var base = appState.overStockInputs[id]
+        ? round2(appState.overStockInputs[id])
+        : round2(appState.cart[id] || 0);
+      var next = round2(Math.max(0, base + Number(delta || 0)));
+      var hasStock = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+      var maxAllowed = hasStock ? round2(Number(it.stockQty)) : 999;
+
+      if (Number(delta || 0) > 0 && next > maxAllowed) {
+        openStockLimitModal(it, next, maxAllowed);
+        return;
+      }
+
+      if (next <= maxAllowed) {
+        delete appState.overStockInputs[id];
+      }
       setItemQty(id, next);
     }
 
@@ -1220,30 +1575,57 @@
       if (!it || it.available === false) return;
       var str = String(rawVal || '').trim();
       var card = document.getElementById('vegCard_' + id);
+      var inp = document.getElementById('qtyInp_' + id);
+      var statusBox = document.getElementById('vegStatus_' + id);
+      var unit = it.unit || 'กก.';
+      var hasStock = (it.stockQty !== null && it.stockQty !== undefined && !isNaN(Number(it.stockQty)));
+      var maxAllowed = hasStock ? round2(Number(it.stockQty)) : 999;
+
       if (str === '') {
         delete appState.cart[id];
-        if (card) card.classList.remove('is-selected');
+        delete appState.overStockInputs[id];
+        if (card) card.classList.remove('is-selected', 'is-over-stock');
+        if (inp) inp.classList.remove('is-over-stock');
+        if (statusBox) statusBox.innerHTML = '<span class="picked-hint">แตะ + หรือพิมพ์จำนวน</span>';
         updateBasketUI();
         return;
       }
-      var parsed = parseFloat(str);
+      var parsed = round2(parseFloat(str));
       if (isNaN(parsed) || parsed <= 0) {
         delete appState.cart[id];
-        if (card) card.classList.remove('is-selected');
+        delete appState.overStockInputs[id];
+        if (card) card.classList.remove('is-selected', 'is-over-stock');
+        if (inp) inp.classList.remove('is-over-stock');
+        if (statusBox) statusBox.innerHTML = '<span class="picked-hint">แตะ + หรือพิมพ์จำนวน</span>';
         updateBasketUI();
         return;
       }
-      var clamped = clampItemQty(it, parsed);
-      if (clamped !== parsed) {
-        var inp = document.getElementById('qtyInp_' + id);
-        if (inp) inp.value = clamped > 0 ? clamped : '';
-      }
-      if (clamped > 0) {
-        appState.cart[id] = clamped;
-        if (card) card.classList.add('is-selected');
-      } else {
+
+      if (parsed > maxAllowed) {
+        appState.overStockInputs[id] = parsed;
         delete appState.cart[id];
-        if (card) card.classList.remove('is-selected');
+        if (card) {
+          card.classList.remove('is-selected');
+          card.classList.add('is-over-stock');
+        }
+        if (inp) inp.classList.add('is-over-stock');
+        if (statusBox) {
+          statusBox.innerHTML = '<span class="picked-pill is-over">⛔ เกินจำนวนที่มี! (มีสูงสุด ' + maxAllowed + ' ' + escHtml(unit) + ')</span>';
+        }
+        updateBasketUI();
+        openStockLimitModal(it, parsed, maxAllowed);
+        return;
+      }
+
+      delete appState.overStockInputs[id];
+      appState.cart[id] = parsed;
+      if (card) {
+        card.classList.remove('is-over-stock');
+        card.classList.add('is-selected');
+      }
+      if (inp) inp.classList.remove('is-over-stock');
+      if (statusBox) {
+        statusBox.innerHTML = '<span class="picked-pill">🧺 เลือกแล้ว ' + parsed + (hasStock ? (' / ' + maxAllowed) : '') + ' ' + escHtml(unit) + '</span>';
       }
       updateBasketUI();
     }
@@ -1285,11 +1667,56 @@
 
     function updateBasketUI() {
       var sum = getSelectedCartSummary();
+      var overIssue = getFirstOverStockIssue();
+      var availableCount = appState.items.filter(function (it) { return it.available !== false; }).length;
+      var allSoldOut = Boolean(appState.catalogLoaded && availableCount === 0);
       var box = document.getElementById('basketSummaryBox');
       var badge = document.getElementById('basketSummaryTotalsBadge');
       var linesEl = document.getElementById('basketLinesList');
       var stickyMain = document.getElementById('stickyTotalMain');
       var stickySub = document.getElementById('stickyTotalSub');
+      var submitBtn = document.getElementById('btnSubmitOrder');
+
+      if (allSoldOut) {
+        if (box) box.style.display = 'none';
+        if (stickyMain) {
+          stickyMain.textContent = '⛔ ผักรอบวันนี้หมดแล้ว';
+          stickyMain.style.color = '#DC2626';
+        }
+        if (stickySub) stickySub.textContent = 'สอบถามรอบถัดไป โทร ' + appState.shopPhone;
+        if (submitBtn && !appState.submitting) {
+          submitBtn.disabled = true;
+          submitBtn.classList.remove('is-danger-blocked');
+          submitBtn.innerHTML = '<span>⛔ ผักวันนี้หมดแล้ว</span>';
+        }
+        updateLivePreview();
+        return;
+      }
+
+      if (overIssue) {
+        if (box) box.style.display = 'none';
+        if (stickyMain) {
+          stickyMain.textContent = '⚠️ สั่งเกินจำนวนที่มี (' + overIssue.item.name + ')';
+          stickyMain.style.color = '#DC2626';
+        }
+        if (stickySub) {
+          stickySub.textContent = 'มีสูงสุด ' + overIssue.maxAllowed + ' ' + (overIssue.item.unit || 'กก.') + ' • กรุณาแก้ไขก่อนยืนยัน';
+        }
+        if (submitBtn && !appState.submitting) {
+          submitBtn.disabled = false;
+          submitBtn.classList.add('is-danger-blocked');
+          submitBtn.innerHTML = '<span>⚠️ เกินสต๊อก สั่งไม่ได้</span>';
+        }
+        updateLivePreview();
+        return;
+      }
+
+      if (stickyMain) stickyMain.style.color = '';
+      if (submitBtn && !appState.submitting) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('is-danger-blocked');
+        submitBtn.innerHTML = '<span>✅ ยืนยันสั่งผัก</span>';
+      }
 
       if (sum.kindCount === 0) {
         if (box) box.style.display = 'none';
@@ -1387,7 +1814,7 @@
       return spec ? (base + ' (' + spec + ')') : base;
     }
 
-    function buildCanonicalOrderMessage() {
+    function buildCanonicalOrderMessage(optOrderNo) {
       var sum = getSelectedCartSummary();
       var cust = document.getElementById('inpCustomerName').value.trim();
       var phone = document.getElementById('inpPhone').value.trim();
@@ -1399,6 +1826,9 @@
 
       var lines = [];
       lines.push('🛒 ใบสั่งผักออนไลน์ • สวนเกื้อบุญ');
+      if (optOrderNo) {
+        lines.push('เลขที่ออเดอร์ : ' + optOrderNo);
+      }
       lines.push('━━━━━━━━━━━━━━');
       lines.push('1. รายการผักที่สั่ง (' + sum.kindCount + ' ชนิด • ' + sum.weightSummary + '):');
       for (var i = 0; i < sum.selected.length; i++) {
@@ -1427,23 +1857,13 @@
       prev.textContent = buildCanonicalOrderMessage();
     }
 
-    function submitOrderDirectFallback(payload, formattedMsg) {
+    function postOrderToBackend(payload) {
       return fetch(GAS_EXEC_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          if (!res || !res.ok) {
-            throw new Error((res && res.error) || 'บันทึกออเดอร์ไม่สำเร็จ');
-          }
-          showSuccessScreen(
-            formattedMsg,
-            'บันทึกออเดอร์เลขที่ ' + (res.orderNo || '') + ' เข้าระบบสวนเกื้อบุญเรียบร้อยแล้วครับ!',
-            true
-          );
-        });
+        .then(function (r) { return r.json(); });
     }
 
     function showSuccessScreen(formattedMsg, descText, showCopyBtn) {
@@ -1457,6 +1877,23 @@
 
     function submitVegOrder() {
       if (appState.submitting) return;
+
+      var availableCount = appState.items.filter(function (it) { return it.available !== false; }).length;
+      if (appState.catalogLoaded && availableCount === 0) {
+        openStockLimitModal(null, 0, 0, 'ขณะนี้ผักรอบวันนี้จำหน่ายหมดแล้วครับ สอบถามรอบตัดถัดไปโทร ' + appState.shopPhone);
+        return;
+      }
+
+      var overIssue = getFirstOverStockIssue();
+      if (overIssue) {
+        openStockLimitModal(overIssue.item, overIssue.requestedQty, overIssue.maxAllowed);
+        var badCard = document.getElementById('vegCard_' + overIssue.item.id);
+        if (badCard && badCard.scrollIntoView) {
+          badCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
       var sum = getSelectedCartSummary();
       if (sum.kindCount === 0) {
         showToast('🛒 กรุณาเลือกผักใส่ตะกร้าอย่างน้อย 1 ชนิดครับ');
@@ -1492,11 +1929,11 @@
       }
 
       saveCustomerProfileIfChecked();
-      var formattedMsg = buildCanonicalOrderMessage();
+      var formattedMsg = buildCanonicalOrderMessage('');
       var btn = document.getElementById('btnSubmitOrder');
       appState.submitting = true;
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ กำลังส่งออเดอร์...</span>';
+      btn.innerHTML = '<span>⏳ กำลังตรวจสต๊อก &amp; ส่งออเดอร์...</span>';
 
       var directPayload = {
         publicAction: 'submit_liff_order',
@@ -1514,43 +1951,71 @@
         formattedText: formattedMsg
       };
 
-      // กรณีเปิดในห้องแชทแอป LINE มือถือ (LIFF In-Client) -> ส่งข้อความโชว์ลงในห้องแชทลูกค้าทันที!
-      if (appState.liffInitialized && appState.liffInClient && window.liff && typeof window.liff.sendMessages === 'function') {
-        window.liff.sendMessages([{ type: 'text', text: formattedMsg }])
-          .then(function () {
-            showSuccessScreen(
-              formattedMsg,
-              'ส่งรายการสั่งผักเข้าห้องแชท LINE เรียบร้อยแล้ว กำลังพากลับสู่ห้องแชท...',
-              false
-            );
-            setTimeout(function () {
-              try { window.liff.closeWindow(); } catch (e) {}
-            }, 950);
-          })
-          .catch(function () {
-            // หากลูกค้าไม่ได้กดอนุญาตสิทธิ์ส่งข้อความแชท ให้ส่งตรงเข้าระบบ Web App + Telegram แทนทันทีโดยออเดอร์ไม่ตกหล่น!
-            return submitOrderDirectFallback(directPayload, formattedMsg);
-          })
-          .catch(function (err) {
-            showToast('❌ ' + (err && err.message ? err.message : 'ส่งออเดอร์ไม่สำเร็จ กรุณาลองใหม่'));
-          })
-          .finally(function () {
-            appState.submitting = false;
-            btn.disabled = false;
-            btn.innerHTML = '<span>✅ ยืนยันสั่งผัก</span>';
-          });
-        return;
-      }
+      // ตรวจสอบยอดสต๊อกคงเหลือจริงบนเซิร์ฟเวอร์ก่อนเสมอ — หากสต๊อกไม่พอจะเด้ง Popup สีแดงและไม่อนุญาตให้ส่งออเดอร์โดยเด็ดขาด!
+      postOrderToBackend(directPayload)
+        .then(function (res) {
+          if (!res || !res.ok) {
+            if (res && res.stockError) {
+              var matchedIt = res.itemId ? findItemById(res.itemId) : null;
+              if (matchedIt && res.availableQty !== undefined) {
+                matchedIt.stockQty = Number(res.availableQty);
+                matchedIt.available = Number(res.availableQty) > 0;
+                if (Number(res.availableQty) > 0 && Number(res.requestedQty || 0) > Number(res.availableQty)) {
+                  appState.overStockInputs[matchedIt.id] = Number(res.requestedQty);
+                  delete appState.cart[matchedIt.id];
+                }
+                renderVegCards();
+                updateBasketUI();
+              } else {
+                loadCatalog(false);
+              }
+              openStockLimitModal(
+                matchedIt || { id: res.itemId || '', name: res.itemName || 'รายการผัก', unit: res.unit || 'กก.' },
+                res.requestedQty || 0,
+                res.availableQty !== undefined ? res.availableQty : 0,
+                res.availableQty !== undefined ? '' : (res.error || res.message || 'จำนวนผักคงเหลือไม่เพียงพอ')
+              );
+              return;
+            }
+            throw new Error((res && (res.error || res.message)) || 'บันทึกออเดอร์ไม่สำเร็จ');
+          }
 
-      // กรณีเปิดผ่าน LINE บนคอมพิวเตอร์ (PC) หรือเบราว์เซอร์ภายนอก -> ส่งตรงเข้า Web App + Telegram ทันที!
-      submitOrderDirectFallback(directPayload, formattedMsg)
+          var confirmedOrderNo = String(res.orderNo || '').trim();
+          var chatEchoMsg = buildCanonicalOrderMessage(confirmedOrderNo);
+
+          if (appState.liffInitialized && appState.liffInClient && window.liff && typeof window.liff.sendMessages === 'function') {
+            return window.liff.sendMessages([{ type: 'text', text: chatEchoMsg }])
+              .then(function () {
+                showSuccessScreen(
+                  chatEchoMsg,
+                  'ส่งรายการสั่งผัก (' + (confirmedOrderNo || 'สำเร็จ') + ') เข้าห้องแชท LINE เรียบร้อยแล้ว กำลังพากลับสู่ห้องแชท...',
+                  false
+                );
+                setTimeout(function () {
+                  try { window.liff.closeWindow(); } catch (e) {}
+                }, 950);
+              })
+              .catch(function () {
+                showSuccessScreen(
+                  chatEchoMsg,
+                  'บันทึกออเดอร์เลขที่ ' + (confirmedOrderNo || '') + ' เข้าระบบสวนเกื้อบุญเรียบร้อยแล้วครับ!',
+                  true
+                );
+              });
+          }
+
+          showSuccessScreen(
+            chatEchoMsg,
+            'บันทึกออเดอร์เลขที่ ' + (confirmedOrderNo || '') + ' เข้าระบบสวนเกื้อบุญเรียบร้อยแล้วครับ!',
+            true
+          );
+        })
         .catch(function (err) {
           showToast('❌ ' + (err && err.message ? err.message : 'ส่งออเดอร์ไม่สำเร็จ กรุณาลองใหม่'));
         })
         .finally(function () {
           appState.submitting = false;
-          btn.disabled = false;
-          btn.innerHTML = '<span>✅ ยืนยันสั่งผัก</span>';
+          updateBasketUI();
         });
     }
 
@@ -1584,6 +2049,7 @@
         } catch (e) {}
       }
       appState.cart = {};
+      appState.overStockInputs = {};
       document.getElementById('successOverlay').style.display = 'none';
       renderVegCards();
       updateBasketUI();
